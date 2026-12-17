@@ -6,7 +6,7 @@ Use [Run it yourself](#run-it-yourself) to verify the current checkout. Results 
 
 The Windows x64 build uses PDF.js 6.5.438. The unpacked executable passed 19 of 19 packaged checks, including the in-app icon, merge order, tab state and search. The running window supplied 16- and 32-pixel icons. The latter matched the icon extracted from Folio.exe.
 
-The desktop smoke test passed 65 of 65 checks and the forms and conversion test passed 18 of 18. The README screenshots use the generated budget document. These checks ran on the unpacked build and do not exercise installer setup or removal.
+The desktop smoke test passed 65 of 65 checks and the forms and conversion test passed 18 of 18. The viewer passed 43 of 43 checks. Microsoft Print to PDF preserved all 141 words as text on five Letter pages. The README screenshots use the generated budget document. These checks do not exercise installer setup or removal.
 
 ## Earlier desktop checks on December 17, 2026
 

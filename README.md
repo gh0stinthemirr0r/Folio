@@ -11,8 +11,6 @@
   <a href="docs/coverage.md">Feature coverage</a>
 </p>
 
-[![Windows build and tests](https://github.com/gh0stinthemirr0r/Folio/actions/workflows/ci.yml/badge.svg)](https://github.com/gh0stinthemirr0r/Folio/actions/workflows/ci.yml)
-
 Folio lets you edit text and images, combine files, fill and sign forms, make scans searchable, and convert PDFs to other formats. **Work locally without an account, subscription, AI assistant or server.** The desktop app, browser interface and command line use the same PDF engine.
 
 ![Folio Home with shortcuts for editing, combining, exporting, signing, compressing, recognizing text, comparing and redacting PDFs](docs/screenshots/home.png)
@@ -80,7 +78,7 @@ For teams, the optional self-hosted server adds shared reviews, version history,
 
 ## Build from source
 
-Use a current **Node.js 24** release with npm. The Windows test workflow also uses **Python 3.12** on the PATH.
+Use a current **Node.js 24** release with npm. The Windows tests also use **Python 3** on the PATH.
 
 ```sh
 git clone https://github.com/gh0stinthemirr0r/Folio.git
@@ -124,7 +122,7 @@ npm run typecheck
 npm test -- --maxWorkers=2
 ```
 
-The [verification guide](docs/verification.md) covers independent readers, platform requirements and optional datasets. Some tests skip when external tools or fixtures are unavailable.
+The [verification guide](docs/verification.md) covers independent readers, platform requirements and optional datasets. Some tests skip when external tools or fixtures are unavailable. The [example GitHub Actions workflow](docs/ci-windows.yml) shows how to repeat the build and tests on a clean Windows runner.
 
 After packaging on Windows, use the included sample generator and a temporary profile to run the packaged checks and capture the two README screenshots.
 
