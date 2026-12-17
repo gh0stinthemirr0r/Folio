@@ -1,0 +1,1989 @@
+{
+  "summary": {
+    "total": 186,
+    "full": 145,
+    "partial": 28,
+    "external": 13,
+    "none": 0
+  },
+  "features": [
+    {
+      "area": "Viewing and navigation",
+      "name": "Open and read PDFs, including damaged ones",
+      "status": "full",
+      "commands": [
+        "doc.info"
+      ],
+      "checked": "1,077-file public corpus: every file that pdf.js opens also opens in the engine, apart from the exceptions in docs/verification.md",
+      "gap": ""
+    },
+    {
+      "area": "Viewing and navigation",
+      "name": "Zoom, fit page, fit width, rotate view, single and two-page layout",
+      "status": "full",
+      "commands": [],
+      "checked": "Driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Viewing and navigation",
+      "name": "Thumbnails, bookmarks, attachments, layers, comments and signature panels",
+      "status": "full",
+      "commands": [
+        "bookmarks.list",
+        "attachments.list",
+        "layers.list",
+        "sign.list"
+      ],
+      "checked": "Driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Viewing and navigation",
+      "name": "Find in document",
+      "status": "full",
+      "commands": [
+        "search.find"
+      ],
+      "checked": "Driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Viewing and navigation",
+      "name": "Search across files, with a built index (Catalog)",
+      "status": "partial",
+      "commands": [
+        "search.indexBuild",
+        "search.indexQuery"
+      ],
+      "checked": "Unit tests, and folio catalog left running with --every 1m over a folder: at the next minute it took in a file added and dropped one deleted, and a query found the new one",
+      "gap": "Folio builds and queries its own index file, and folio catalog keeps one up to date over folders, on a schedule if asked, reading only what changed. It does not read or write Acrobat .pdx catalogs."
+    },
+    {
+      "area": "Viewing and navigation",
+      "name": "Reading mode (reflow)",
+      "status": "full",
+      "commands": [
+        "doc.text"
+      ],
+      "checked": "Driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Viewing and navigation",
+      "name": "Read aloud",
+      "status": "partial",
+      "commands": [
+        "speech.voices",
+        "speech.readAloud"
+      ],
+      "checked": "Saving as sound ran through the Windows speech engine, and what came back was measured to be sound and not silence. Nobody listened to it, and marking words as they are read was not exercised with a voice",
+      "gap": "Reads from the current page, with a pause and a choice of voice and speed, and marks words where the voice says which one it is on. Saving as a sound file goes through the system's engine. Windows was run. The macOS and Linux paths were not."
+    },
+    {
+      "area": "Viewing and navigation",
+      "name": "Full screen and page transitions",
+      "status": "full",
+      "commands": [
+        "pages.transition",
+        "pages.transitions"
+      ],
+      "checked": "Every transition style played in real Electron, in true full screen",
+      "gap": ""
+    },
+    {
+      "area": "Viewing and navigation",
+      "name": "Grid",
+      "status": "full",
+      "commands": [],
+      "checked": "Driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Viewing and navigation",
+      "name": "Rulers and guides",
+      "status": "full",
+      "commands": [],
+      "checked": "In real Electron: the unit changes, a click adds a guide, and what is drawn near one lands on it",
+      "gap": ""
+    },
+    {
+      "area": "Viewing and navigation",
+      "name": "Split view and new window on the same document",
+      "status": "full",
+      "commands": [],
+      "checked": "In real Electron: a new window opens on the same document",
+      "gap": ""
+    },
+    {
+      "area": "Viewing and navigation",
+      "name": "Marquee and dynamic zoom, loupe, pan and zoom window",
+      "status": "full",
+      "commands": [],
+      "checked": "Each one driven with the pointer in real Electron",
+      "gap": ""
+    },
+    {
+      "area": "Viewing and navigation",
+      "name": "Replace document colors for low vision",
+      "status": "full",
+      "commands": [],
+      "checked": "Checked in the Electron smoke test",
+      "gap": ""
+    },
+    {
+      "area": "Viewing and navigation",
+      "name": "Initial view settings",
+      "status": "full",
+      "commands": [
+        "doc.initialView",
+        "doc.setInitialView"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Viewing and navigation",
+      "name": "Print",
+      "status": "partial",
+      "commands": [
+        "print.document",
+        "print.sheets",
+        "print.printers",
+        "print.capabilities",
+        "print.printerSettings",
+        "export.xps"
+      ],
+      "checked": "Printed through Windows to Microsoft Print to PDF and read back by pdfminer: seven PDF forms with every word as text, at letter size, with their fonts embedded (tools/print_check.py). Windows' own WPF opens all 198 XPS files Folio wrote from a corpus (tools/xps_corpus_check.py). Unit tests of ranges, odd and even pages, booklets, pages a sheet, sizing and print tickets. Driven in real Electron through to a printer that writes a file. PostScript for a press compared with its PDF in Ghostscript, plate by plate",
+      "gap": "On Windows, pages go straight to the printer driver as XPS, with text as text in its own fonts and paths as paths, on both sides, in any range, scaled, several to a sheet or as a booklet, with the driver's own settings. On macOS and Linux they go to CUPS as PDF, which was not run. No physical printer was used. Documents their owners allow to print in low quality only print as pictures at 150 dpi."
+    },
+    {
+      "area": "Viewing and navigation",
+      "name": "Open from recent files, drag and drop, tabs",
+      "status": "full",
+      "commands": [],
+      "checked": "Driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Create PDF",
+      "name": "From Word, Excel and PowerPoint files",
+      "status": "partial",
+      "commands": [
+        "create.fromFile"
+      ],
+      "checked": "28 files, made by independent libraries or taken from Microsoft's own templates, against real Word, Excel and PowerPoint: all 28 at the same number of pages, and 97 to 100% of words shared. Positions within 0.1 point on the files laid out for measuring. With none of their fonts, 26 of 28 at the same number of pages, and where a stand-in has the same widths, words at the same places; fontTools confirms the stand-ins' widths (tools/font_metrics_check.py). In real Electron, a Word file in a font this computer lacks opened set in its stand-in, and the app said which. 3-D charts and shapes set beside PowerPoint's and looked at (tools/office-fidelity/make_3d.py). tools/office_compare.py repeats this",
+      "gap": "Folio reads the file itself, by rules measured from real Office. A document whose fonts are missing is set in open fonts that Folio carries: Liberation and Carlito, drawn to the same widths as Arial, Times New Roman, Courier New and Calibri, and Caladea and TeX Gyre, which only look alike, so lines may break elsewhere. Each conversion says which stood in. EMF and WMF pictures, equations, the newer chart types, shadows, reflections, glows and soft edges are drawn, and 3-D bars, pies and shapes with depth, at an angle, without perspective or lighting. Not drawn: the walls of 3-D charts, 3-D lines, areas and surfaces, which come out flat, and map charts. SmartArt saved without its drawing shows as plain boxes."
+    },
+    {
+      "area": "Create PDF",
+      "name": "From legacy .doc, .xls and .ppt files",
+      "status": "partial",
+      "commands": [
+        "create.fromFile"
+      ],
+      "checked": "673 real files from Apache POI's test data and 3 from Microsoft: no crashes, 612 converted, 61 refused with a reason. 152,193 Excel cells compared with xlrd, with no differences, and Excel 2 to 4 records read in unit tests. Pages looked at by eye",
+      "gap": "Folio reads these formats itself, with floating shapes, headers and footers, backgrounds, drawn shapes, slide masters and metafile pictures. Excel 2, 3 and 4 files are read too. Word 6 and 95 keep their text only. PowerPoint 95 and password-protected files are refused. Each conversion says what it left out."
+    },
+    {
+      "area": "Create PDF",
+      "name": "From text, Markdown, CSV and RTF",
+      "status": "full",
+      "commands": [
+        "create.fromFile"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Create PDF",
+      "name": "From HTML",
+      "status": "full",
+      "commands": [
+        "create.html"
+      ],
+      "checked": "Laid out by a real browser on the machine, Edge in testing, with scripts and local files shown not to run or load. With no browser there, the built-in simpler layout stands in, and says so",
+      "gap": ""
+    },
+    {
+      "area": "Create PDF",
+      "name": "From a web page, following links to several levels",
+      "status": "full",
+      "commands": [
+        "create.webPage"
+      ],
+      "checked": "Against a local site, in the command line and the app: levels, a limit on pages, and staying on the site unless told otherwise. It needs a browser on the machine, and the network allowed",
+      "gap": ""
+    },
+    {
+      "area": "Create PDF",
+      "name": "From images",
+      "status": "full",
+      "commands": [
+        "create.fromImages"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Create PDF",
+      "name": "From the clipboard",
+      "status": "full",
+      "commands": [],
+      "checked": "tools/clipboard-check.mjs reads each form from the real clipboard through Electron: a web page, rich text and plain text put there by Electron, and a picture put there by Windows itself. It runs only when the clipboard is empty, and leaves it so. The conversions each form goes through are unit tested",
+      "gap": "Formatted text as Word, Excel and browsers put it there, then rich text, then a picture, then plain text. The desktop app reads the clipboard in its main process, and only when asked, as its pages may not. In a browser, the browser asks the person first. Files copied in a file manager are opened by dropping them on the window instead."
+    },
+    {
+      "area": "Create PDF",
+      "name": "From a screen capture",
+      "status": "full",
+      "commands": [
+        "create.screenshot"
+      ],
+      "checked": "In real Electron: choosing from screens and windows, dragging out an area, and the page that comes of it. Only Folio's own window was captured in testing, so as not to record the screen of the machine it was built on",
+      "gap": ""
+    },
+    {
+      "area": "Create PDF",
+      "name": "From a scanner",
+      "status": "external",
+      "commands": [
+        "create.scan"
+      ],
+      "checked": "Not exercised: no scanner here",
+      "gap": "Goes through Windows Image Acquisition. No TWAIN, and nothing on other systems."
+    },
+    {
+      "area": "Create PDF",
+      "name": "From XPS",
+      "status": "full",
+      "commands": [
+        "create.xps"
+      ],
+      "checked": "Pages drawn by Windows' own WPF set beside Folio's with tools/xps_check.py, with gradients, tiles, masks and glyph details. 5.4% of pixels differ, and all from WPF drawing visual brushes blank here",
+      "gap": ""
+    },
+    {
+      "area": "Create PDF",
+      "name": "From SVG drawings",
+      "status": "full",
+      "commands": [
+        "create.fromFile",
+        "edit.addSvg"
+      ],
+      "checked": "Compared with Edge's picture of the same drawing with tools/svg_check.py: 0.14% of pixels differ. Style sheets, use, nested drawings, clip paths, masks, patterns, markers and shadows covered. Scripts and links shown to come to nothing, on purpose",
+      "gap": ""
+    },
+    {
+      "area": "Create PDF",
+      "name": "Distill PostScript and EPS (Distiller)",
+      "status": "full",
+      "commands": [
+        "create.distill"
+      ],
+      "checked": "Drawn beside Ghostscript: 400 PostScript files written by Folio, 396 within 1% of its pixels, and 299 written by Ghostscript's ps2write, which puts a PDF reader written in PostScript in front of each, 285 within 1%. Eight real Type 1 fonts within 0.04%. What a program prints, binary encodings included, matches Ghostscript's output line for line over 901 lines. Adobe's PDFMRKEX.PS and all 20 of Acrobat's own settings files ran: tools/distill_check.py",
+      "gap": "Folio's own interpreter of the language, Levels 1 to 3, needing nothing installed, and Ghostscript can still be chosen. Where the two differ it follows the PostScript Language Reference, as docs/verification.md lists. Halftone screens are not carried into the PDF, a form is drawn in place each time it is used, files on disk cannot be read, and CCITTFaxEncode is not there. The Display PostScript operators are not either, as in Ghostscript."
+    },
+    {
+      "area": "Create PDF",
+      "name": "PDF settings presets (joboptions)",
+      "status": "full",
+      "commands": [
+        "create.distill",
+        "optimize.run",
+        "production.readJobOptions"
+      ],
+      "checked": "Unit tests, and all 20 settings files that come with Acrobat run on real PostScript: the PDF version asked for is the one written. veraPDF finds the four PDF/A-1b results compliant, pikepdf finds the PDF/X-1a and PDF/X-3 results break none of the main rules, and qpdf finds no fault in the structure of any of the 20",
+      "gap": "Five presets of Folio's own, and .joboptions files from Acrobat. The built-in interpreter honors pages, rotation, font embedding and subsetting, what to do with a font that cannot be embedded, overprint, transfer functions, document information from comments, the version, and the standard asked for. Picture resolution, color conversion and fast web view are applied to the finished file. UseDeviceIndependentColor and halftone settings are not applied, and the result says what was left."
+    },
+    {
+      "area": "Create PDF",
+      "name": "Blank page",
+      "status": "full",
+      "commands": [
+        "create.blank"
+      ],
+      "checked": "Driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Create PDF",
+      "name": "Combine files",
+      "status": "full",
+      "commands": [
+        "pages.merge"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Create PDF",
+      "name": "Portfolios",
+      "status": "full",
+      "commands": [
+        "portfolio.create",
+        "portfolio.list",
+        "portfolio.add",
+        "portfolio.remove",
+        "portfolio.view",
+        "portfolio.extract"
+      ],
+      "checked": "Unit tests, and in real Electron: tiles and list, a theme's colors, sorting, and a full view",
+      "gap": "Layouts are the ones the file format names. Acrobat's old Flash navigators do not run anywhere now."
+    },
+    {
+      "area": "Create PDF",
+      "name": "Document templates",
+      "status": "partial",
+      "commands": [
+        "create.fromTemplate"
+      ],
+      "checked": "Unit tests create and reopen the built-in templates and check fillable fields",
+      "gap": "Fifteen built-in templates for personal and business use. No online template catalog."
+    },
+    {
+      "area": "Create PDF",
+      "name": "Office add-ins (PDFMaker for Word, Excel, PowerPoint, Outlook, Visio, Project, AutoCAD, Lotus Notes)",
+      "status": "external",
+      "commands": [],
+      "checked": "Its logic by tests against a real server. The manifest was not loaded into Office, since that changes this machine",
+      "gap": "An add-in for Word, Excel and PowerPoint that sends the open file to a Folio server as a PDF. It needs loading into Office, and a server. Nothing for Outlook, Visio, Project, AutoCAD or Lotus Notes."
+    },
+    {
+      "area": "Create PDF",
+      "name": "Virtual PDF printer",
+      "status": "external",
+      "commands": [],
+      "checked": "A file arriving in the folder opened by itself in real Electron. The script that adds the printer was not run, since it changes this machine",
+      "gap": "deploy/windows/folio-printer.ps1 adds a printer through Windows' own PDF driver, writing to a folder the app watches. It needs an administrator. Windows only, with no driver of Folio's own, so Folio's settings do not show in the print dialog."
+    },
+    {
+      "area": "Create PDF",
+      "name": "Browser extensions",
+      "status": "external",
+      "commands": [],
+      "checked": "Loaded and driven in real Edge: printing a tab to a PDF, saving it, and sending it to a server",
+      "gap": "For Chromium browsers, loaded by an administrator or by hand. Not published in any store, and nothing for Firefox or Safari."
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Edit text in place",
+      "status": "full",
+      "commands": [
+        "edit.model",
+        "edit.text",
+        "edit.addText"
+      ],
+      "checked": "30 unit tests, and 91 blocks edited across real PDFs, 86 of them clean, and 5 where something outside the block moved or the new word was not found, mostly on files with scrambled or stacked text. Lines that do not change stay as they were, and tags and stacking order stay. Driven in real Electron",
+      "gap": ""
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Find and replace text",
+      "status": "full",
+      "commands": [
+        "edit.replaceText"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Add, replace, move, resize, crop, rotate, flip and delete images and objects",
+      "status": "full",
+      "commands": [
+        "edit.addImage",
+        "edit.objectDelete",
+        "edit.objectMove",
+        "edit.objectRotate",
+        "edit.objectFlip",
+        "edit.objectResize",
+        "edit.objectCrop",
+        "edit.objectReplaceImage",
+        "edit.objectOpacity"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Align objects",
+      "status": "full",
+      "commands": [
+        "edit.objectsAlign"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Edit an image in another program",
+      "status": "partial",
+      "commands": [
+        "edit.objectImage",
+        "edit.objectReplaceImage"
+      ],
+      "checked": "The round trip ran in real Electron, with the test standing in for the other program",
+      "gap": "Opens an image in whichever program handles its type, and each save comes back into the document. Desktop app only."
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Links: add, make from addresses in the text, remove all",
+      "status": "full",
+      "commands": [
+        "links.list",
+        "links.fromAddresses",
+        "links.removeAll",
+        "comments.add"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Named destinations",
+      "status": "full",
+      "commands": [
+        "destinations.list",
+        "destinations.set",
+        "destinations.remove"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Header and footer: add and remove",
+      "status": "full",
+      "commands": [
+        "edit.headerFooter",
+        "edit.removeAdded"
+      ],
+      "checked": "Unit tests, with pixels back to the original on removal",
+      "gap": ""
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Watermark: add and remove",
+      "status": "full",
+      "commands": [
+        "edit.watermark"
+      ],
+      "checked": "Unit tests, including removing what another program marked as the standard describes",
+      "gap": ""
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Background: add and remove",
+      "status": "full",
+      "commands": [
+        "edit.background"
+      ],
+      "checked": "Unit tests",
+      "gap": ""
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Number pages within one PDF or across files",
+      "status": "full",
+      "commands": [
+        "edit.pageNumbers",
+        "edit.numberFiles"
+      ],
+      "checked": "Unit tests for page numbering across multiple PDFs",
+      "gap": ""
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Stamp text, images and barcodes on pages",
+      "status": "full",
+      "commands": [
+        "edit.stampText",
+        "edit.stampImage",
+        "edit.stampBarcode"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Bookmarks: edit, and build from headings",
+      "status": "full",
+      "commands": [
+        "bookmarks.set",
+        "bookmarks.fromHeadings"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Attachments",
+      "status": "full",
+      "commands": [
+        "attachments.add",
+        "attachments.remove",
+        "attachments.extract"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Article threads",
+      "status": "full",
+      "commands": [
+        "threads.list",
+        "threads.add",
+        "threads.text"
+      ],
+      "checked": "Unit tests, and an article read from box to box in real Electron",
+      "gap": ""
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Document properties and XMP metadata",
+      "status": "full",
+      "commands": [
+        "doc.setInfo",
+        "doc.xmp",
+        "doc.text",
+        "doc.fonts"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Page labels",
+      "status": "full",
+      "commands": [
+        "labels.list",
+        "labels.set"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Layers",
+      "status": "full",
+      "commands": [
+        "layers.setVisible",
+        "layers.add",
+        "layers.flatten",
+        "layers.merge",
+        "layers.import"
+      ],
+      "checked": "Unit tests, on what the layers hold as well as their names. Flattening drawn by pdf.js before and after, with what was hidden gone from the file's bytes",
+      "gap": ""
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Page templates",
+      "status": "full",
+      "commands": [
+        "templates.list",
+        "templates.add",
+        "templates.setHidden",
+        "templates.spawn",
+        "templates.remove"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Spell check",
+      "status": "full",
+      "commands": [
+        "spell.check",
+        "spell.languages",
+        "spell.addDictionary",
+        "spell.fix"
+      ],
+      "checked": "Unit tests with a dictionary in an old character set, and in real Electron: a check of the document, a word corrected on the page. Right-click corrections as you type checked by their menu, with what Chromium really reports",
+      "gap": "English comes with Folio, and any language can be added from Hunspell files. As you type, a language Windows does not already have is fetched from Google's servers when someone chooses it, which policy can turn off or point at a mirror."
+    },
+    {
+      "area": "Edit PDF",
+      "name": "Restyle a document",
+      "status": "partial",
+      "commands": [
+        "edit.restyle"
+      ],
+      "checked": "Unit tests cover built-in and custom themes and scanned pages",
+      "gap": "Rebuilds headings, paragraphs, lists, tables and pictures in the selected theme. Complex layouts may change. The result omits drawn graphics and form fields and reports those omissions."
+    },
+    {
+      "area": "Organize pages",
+      "name": "Rotate, delete, extract, insert, replace, reorder and reverse pages",
+      "status": "full",
+      "commands": [
+        "pages.rotate",
+        "pages.delete",
+        "pages.extract",
+        "pages.insert",
+        "pages.insertBlank",
+        "pages.replace",
+        "pages.reorder",
+        "pages.reverse"
+      ],
+      "checked": "Unit tests and driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Organize pages",
+      "name": "Split by pages, size, bookmarks or ranges",
+      "status": "full",
+      "commands": [
+        "pages.split"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Organize pages",
+      "name": "Crop and page boxes",
+      "status": "full",
+      "commands": [
+        "pages.crop"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Organize pages",
+      "name": "Resize pages",
+      "status": "full",
+      "commands": [
+        "pages.resize"
+      ],
+      "checked": "Unit tests",
+      "gap": ""
+    },
+    {
+      "area": "Organize pages",
+      "name": "Shrink content for margins, N-up and booklets",
+      "status": "full",
+      "commands": [
+        "pages.shrink",
+        "pages.nup",
+        "pages.booklet"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Organize pages",
+      "name": "Page grid with drag to reorder",
+      "status": "full",
+      "commands": [],
+      "checked": "Driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Comment and review",
+      "name": "Sticky notes and text boxes",
+      "status": "full",
+      "commands": [
+        "comments.add"
+      ],
+      "checked": "Unit tests and driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Comment and review",
+      "name": "Callouts",
+      "status": "full",
+      "commands": [
+        "comments.add"
+      ],
+      "checked": "Drawn and checked in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Comment and review",
+      "name": "Highlight, underline, strikeout and squiggly on selected or found text",
+      "status": "full",
+      "commands": [
+        "comments.add",
+        "comments.markText"
+      ],
+      "checked": "Driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Comment and review",
+      "name": "Shapes, lines, arrows, polygons and freehand drawing",
+      "status": "full",
+      "commands": [
+        "comments.add"
+      ],
+      "checked": "Driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Comment and review",
+      "name": "Stamps: standard, business, sign here, dynamic and from an image",
+      "status": "full",
+      "commands": [
+        "comments.add"
+      ],
+      "checked": "Unit tests, and each picture stamp drawn by pdf.js and checked where its features fall",
+      "gap": "Faces and pointing hands are drawn by Folio itself rather than copied from Adobe. Stamps from an image cover anything else."
+    },
+    {
+      "area": "Comment and review",
+      "name": "Replies, review status and filtering",
+      "status": "full",
+      "commands": [
+        "comments.reply",
+        "comments.list",
+        "comments.update",
+        "comments.move",
+        "comments.delete"
+      ],
+      "checked": "Driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Comment and review",
+      "name": "Attach a file or a sound as a comment",
+      "status": "full",
+      "commands": [
+        "comments.add",
+        "comments.addSound",
+        "comments.readSound"
+      ],
+      "checked": "Recorded from a stand-in microphone in real Electron, placed in the file and played back. A real microphone was not used",
+      "gap": ""
+    },
+    {
+      "area": "Comment and review",
+      "name": "Flatten comments",
+      "status": "full",
+      "commands": [
+        "comments.flatten"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Comment and review",
+      "name": "Import and export comments as FDF and XFDF",
+      "status": "full",
+      "commands": [
+        "comments.export",
+        "comments.import"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Comment and review",
+      "name": "Comment summary",
+      "status": "full",
+      "commands": [
+        "comments.summarize"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Comment and review",
+      "name": "Export comments to Word",
+      "status": "full",
+      "commands": [
+        "comments.export",
+        "comments.toWord"
+      ],
+      "checked": "Unit tests, and real Word reads the comment back, with its author and the paragraph it belongs to",
+      "gap": ""
+    },
+    {
+      "area": "Comment and review",
+      "name": "Shared review with comments that sync between people",
+      "status": "full",
+      "commands": [
+        "comments.shared",
+        "comments.applyShared"
+      ],
+      "checked": "Two simulated copies in tests, and a reviewer and an owner against a running server",
+      "gap": ""
+    },
+    {
+      "area": "Comment and review",
+      "name": "Review tracker, deadlines, and merging into a new version",
+      "status": "full",
+      "commands": [],
+      "checked": "Driven in the running app against a running server",
+      "gap": ""
+    },
+    {
+      "area": "Comment and review",
+      "name": "Approval workflows in order",
+      "status": "full",
+      "commands": [],
+      "checked": "Server tests",
+      "gap": ""
+    },
+    {
+      "area": "Comment and review",
+      "name": "Email-based review",
+      "status": "full",
+      "commands": [
+        "review.emailSend",
+        "review.emailReturn",
+        "review.emailMerge"
+      ],
+      "checked": "Unit tests, and tools/mail_review_check.py: Python's mail parser reads each message with no defects, pikepdf reads the document and the comments, a comment added outside Folio comes back, merges once and not twice, and a message written by Python's own mail library merges too",
+      "gap": "A message ready to send from any mail program, with the document attached and a note of who gets the comments. Comments come back as a small FDF file, and merging leaves alone those already there. Invitations can also go through a Folio server, with the comments kept there."
+    },
+    {
+      "area": "Measure",
+      "name": "Distance, perimeter and area, with a scale",
+      "status": "full",
+      "commands": [
+        "measure.distance",
+        "measure.perimeter",
+        "measure.area"
+      ],
+      "checked": "Unit tests and driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Measure",
+      "name": "Geospatial and 3D measuring",
+      "status": "partial",
+      "commands": [
+        "measure.geoMaps",
+        "measure.geo",
+        "measure.model3d"
+      ],
+      "checked": "Unit tests against known distances on the earth, and the location under the pointer in real Electron. 3D: two clicks on a model in real Electron, U3D or PRC, measure the distance the core finds for the same rays from the camera of the view the PDF opens it with, on a SolidWorks assembly too; size, area and volume match MeshLab on 15 U3D models, and on 14 PRC models of known shape every drawn position lies on the true surface. No real map file was tried",
+      "gap": "Latitude, longitude, distance and area on maps registered in the file, by a straight fit to their reference points, and a readout on the page. On U3D and PRC models, as any of the PDF's views shows them or turned and tilted, the distance between points picked on the surface, and the size, surface area and volume of the model."
+    },
+    {
+      "area": "Forms",
+      "name": "Fill forms in the viewer, with calculations and formats",
+      "status": "full",
+      "commands": [
+        "forms.list",
+        "forms.fill",
+        "forms.recalculate",
+        "forms.clear"
+      ],
+      "checked": "Unit tests and driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Forms",
+      "name": "Detect fields automatically",
+      "status": "full",
+      "commands": [
+        "forms.detect"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Forms",
+      "name": "Text, check box, radio, list, dropdown, button, date and signature fields",
+      "status": "full",
+      "commands": [
+        "forms.add",
+        "forms.update",
+        "forms.remove"
+      ],
+      "checked": "Unit tests and driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Forms",
+      "name": "Image fields",
+      "status": "full",
+      "commands": [
+        "forms.add",
+        "forms.setImage"
+      ],
+      "checked": "Pixels checked with pdf.js, and placed and filled in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Forms",
+      "name": "Barcode fields that track other fields",
+      "status": "full",
+      "commands": [
+        "forms.barcode",
+        "forms.barcodeRecompute"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Forms",
+      "name": "Align, center, size and space fields",
+      "status": "full",
+      "commands": [
+        "forms.arrange"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Forms",
+      "name": "Calculation and tab order",
+      "status": "full",
+      "commands": [
+        "forms.calcOrder",
+        "forms.tabOrder"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Forms",
+      "name": "Flatten a form",
+      "status": "full",
+      "commands": [
+        "forms.flatten"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Forms",
+      "name": "Import and export data as FDF, XFDF, XML, CSV, text and JSON",
+      "status": "full",
+      "commands": [
+        "forms.export",
+        "forms.import"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Forms",
+      "name": "Merge responses from many filled forms",
+      "status": "full",
+      "commands": [
+        "forms.compile"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Forms",
+      "name": "Publish a web form, and collect and track responses",
+      "status": "full",
+      "commands": [],
+      "checked": "Driven in the running app, and a real submission",
+      "gap": ""
+    },
+    {
+      "area": "Forms",
+      "name": "Dynamic XFA forms",
+      "status": "partial",
+      "commands": [
+        "forms.xfa",
+        "forms.xfaRun",
+        "forms.xfaFields",
+        "forms.export",
+        "forms.import"
+      ],
+      "checked": "17 tests, and a real government form: 701 JavaScript and 10 FormCalc scripts in about 1.5 seconds, 8 script errors, 94 of 95 filled values unchanged. Filled and reloaded in the running app",
+      "gap": "Scripts run, in JavaScript and FormCalc, with data binding, calculations, validations and events. pdf.js draws the form, so calls that depend on layout, such as page counts, are approximate. XFA forms cannot be designed here."
+    },
+    {
+      "area": "Forms",
+      "name": "E-sign fields in a form (text tags)",
+      "status": "full",
+      "commands": [
+        "forms.textTags",
+        "forms.removeTextTags"
+      ],
+      "checked": "Server tests of validations and conditions at signing, including a condition that goes by what an earlier signer entered, and the signing page with and without its script",
+      "gap": ""
+    },
+    {
+      "area": "Fill and sign",
+      "name": "Type and place text, check marks and dates",
+      "status": "full",
+      "commands": [
+        "edit.addText"
+      ],
+      "checked": "Driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Fill and sign",
+      "name": "Add a drawn, typed or image signature to the page",
+      "status": "full",
+      "commands": [
+        "edit.stampImage",
+        "edit.stampText"
+      ],
+      "checked": "Driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Digital signatures",
+      "name": "Create a digital ID, and use PKCS#12 files",
+      "status": "full",
+      "commands": [
+        "sign.createIdentity"
+      ],
+      "checked": "Keys and files read back, and signatures checked by OpenSSL and pyHanko",
+      "gap": ""
+    },
+    {
+      "area": "Digital signatures",
+      "name": "Sign and certify, with visible appearances",
+      "status": "full",
+      "commands": [
+        "sign.sign",
+        "sign.list"
+      ],
+      "checked": "OpenSSL cms -verify and pyHanko validation",
+      "gap": ""
+    },
+    {
+      "area": "Digital signatures",
+      "name": "Time stamps",
+      "status": "full",
+      "commands": [
+        "sign.timestamp"
+      ],
+      "checked": "OpenSSL ts -verify",
+      "gap": ""
+    },
+    {
+      "area": "Digital signatures",
+      "name": "Long-term validation, with revocation data stored",
+      "status": "full",
+      "commands": [
+        "sign.ltv"
+      ],
+      "checked": "pyHanko LTV validation",
+      "gap": ""
+    },
+    {
+      "area": "Digital signatures",
+      "name": "Validate signatures, including revocation",
+      "status": "partial",
+      "commands": [
+        "sign.verify",
+        "trust.readList",
+        "trust.importList",
+        "trust.lists",
+        "trust.removeList",
+        "trust.importIdentities"
+      ],
+      "checked": "Unit tests. The real European list of lists and its 31 national lists: Folio and an outside checker, lxml and cryptography, agree on every list's signature and on the certificates each vouches for, 2,067 in all (tools/eu_lists_check.py). Three signed PDFs as received, from the U.S. Government Publishing Office, through DocuSign and through Acrobat Sign, validated with this computer's roots as pyHanko validates them with the same roots (tools/system_trust_check.py), and in real Electron the Government Publishing Office's shown as trusted through them. Identities found in Acrobat-style address books, FDF and PKCS#7 files in unit tests",
+      "gap": "Trust comes from certificates a person or administrator adds, trusted lists in the European form, kept only if their signature holds, this computer's own roots if chosen, and identities brought in from Acrobat's files, which no real Acrobat address book was there to test. Adobe's Approved Trust List is not fetched, carried or imported: Adobe says it is not to be downloaded for other software. So Acrobat Sign's seals, which chain to Adobe's own root, show as intact with an identity not yet trusted, unless that root is trusted by hand. Windows keeps only the roots it has needed so far."
+    },
+    {
+      "area": "Digital signatures",
+      "name": "Sign with a certificate in the Windows store, including smart cards",
+      "status": "external",
+      "commands": [
+        "sign.storeCertificates"
+      ],
+      "checked": "Listing was run. Signing was not, to avoid adding a test certificate to the store here",
+      "gap": "Windows only, through the system's own crypto. No direct PKCS#11 for tokens on other systems."
+    },
+    {
+      "area": "Digital signatures",
+      "name": "Signature seed values and field locking",
+      "status": "full",
+      "commands": [
+        "forms.signatureRules",
+        "sign.sign"
+      ],
+      "checked": "Unit tests of each rule being enforced. pyHanko independently agrees on which later changes break a lock",
+      "gap": ""
+    },
+    {
+      "area": "Send for signature",
+      "name": "Send to signers in order, with marked places, reminders and cancellation",
+      "status": "full",
+      "commands": [],
+      "checked": "Driven in the running app, and signed on the real page",
+      "gap": ""
+    },
+    {
+      "area": "Send for signature",
+      "name": "A signing page with no account: draw or type, consent, decline",
+      "status": "full",
+      "commands": [],
+      "checked": "Signed in a browser. Server tests",
+      "gap": ""
+    },
+    {
+      "area": "Send for signature",
+      "name": "Access codes for signers, with limits on guessing",
+      "status": "full",
+      "commands": [],
+      "checked": "Server tests",
+      "gap": ""
+    },
+    {
+      "area": "Send for signature",
+      "name": "Sealed result with an audit report",
+      "status": "full",
+      "commands": [],
+      "checked": "Certified, time-stamped seal validated, and shown as valid in the app",
+      "gap": ""
+    },
+    {
+      "area": "Send for signature",
+      "name": "Send in bulk from a list",
+      "status": "full",
+      "commands": [],
+      "checked": "Server tests",
+      "gap": ""
+    },
+    {
+      "area": "Send for signature",
+      "name": "Email delivery",
+      "status": "external",
+      "commands": [],
+      "checked": "Tested against a stand-in mail server with real STARTTLS; not against a real mail service",
+      "gap": "Needs an SMTP server or a mail web service to be configured. Until then, links wait in the outbox and show in the app."
+    },
+    {
+      "area": "Send for signature",
+      "name": "Branding",
+      "status": "full",
+      "commands": [],
+      "checked": "Server tests, and a screen in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Send for signature",
+      "name": "Reusable signature request templates",
+      "status": "full",
+      "commands": [],
+      "checked": "Server tests, then saved and used in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Send for signature",
+      "name": "Collect payments",
+      "status": "external",
+      "commands": [],
+      "checked": "Server tests against a stand-in for the provider, including forged and repeated messages. No real payment was made",
+      "gap": "People pay on the provider's own page, and a payment counts only when the provider says so in a signed message. Needs an account with a provider, set up by an administrator."
+    },
+    {
+      "area": "Send for signature",
+      "name": "SMS, knowledge-based or government ID checks of signers",
+      "status": "external",
+      "commands": [],
+      "checked": "Server tests: a stand-in message service, and a stand-in identity service that checks the server's signature on each request as a real one would. Answers with a wrong signature, an old time, an unknown or reused reference, or another person's name are refused or fail, and three failures lock the signer out",
+      "gap": "Codes by text message and access codes, and checks by government ID or by questions through an identity service, on its own page, before the signer sees the document. What was checked, how, by whom and under what name goes into the signing record. Each needs an account with such a service, set up by an administrator, and an identity service needs a short adapter to Folio's signed messages, described in docs/deployment.md."
+    },
+    {
+      "area": "Protect",
+      "name": "Password protection with permissions (AES-256, AES-128, legacy RC4)",
+      "status": "full",
+      "commands": [
+        "protect.encrypt",
+        "protect.decrypt",
+        "protect.info"
+      ],
+      "checked": "Opened by qpdf and pdf.js",
+      "gap": ""
+    },
+    {
+      "area": "Protect",
+      "name": "Encrypt to certificates",
+      "status": "full",
+      "commands": [
+        "protect.encryptToCertificates"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Protect",
+      "name": "Redaction: mark areas, text and patterns, and apply",
+      "status": "full",
+      "commands": [
+        "redact.mark",
+        "redact.apply"
+      ],
+      "checked": "The secret text is confirmed absent from the raw bytes",
+      "gap": ""
+    },
+    {
+      "area": "Protect",
+      "name": "Find and remove hidden information (sanitize)",
+      "status": "full",
+      "commands": [
+        "sanitize.inspect",
+        "sanitize.remove"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Protect",
+      "name": "Microsoft Information Protection and Adobe rights management",
+      "status": "partial",
+      "commands": [
+        "protect.labels"
+      ],
+      "checked": "Unit tests on labels written the way Microsoft documents them. No real tenant was used",
+      "gap": "Reads the sensitivity labels written in a file and says how they ask it to be treated. Opening files protected by Microsoft or Adobe rights management needs their services, and is not built. Folio's own server-held protection does the same job for files Folio protects: see Saved security policies."
+    },
+    {
+      "area": "Protect",
+      "name": "Saved security policies",
+      "status": "full",
+      "commands": [
+        "workflow.run",
+        "protect.applyPolicy"
+      ],
+      "checked": "Unit and server tests, saved and applied in real Electron, and a protected file opened, refused for printing and copying, and refused once withdrawn in real Electron. qpdf, through pikepdf, sees AES-256 and the limits and cannot open the file without the key, and pdfminer reads it with the key and notes the copying limit",
+      "gap": "Named settings for passwords or certificates, saved in the app or handed out by an administrator or a Folio server, holding no passwords. A Folio server can also hold a file's key itself: it gives it only to the people named, each time the file is opened, until its owner withdraws the file or its date passes, and keeps a record of each open and refusal. Folio holds to the printing, copying and change limits. A program that had the key once could keep it, which is the limit of every scheme of this kind."
+    },
+    {
+      "area": "Protect",
+      "name": "Protected mode and trust settings",
+      "status": "full",
+      "commands": [
+        "script.list"
+      ],
+      "checked": "Electron smoke test",
+      "gap": "Different in kind: the viewer always runs sandboxed, with no Node access, a strict content policy, scripts in a separate sandbox, attachments that are saved and never launched, and links that are confirmed or blocked by policy."
+    },
+    {
+      "area": "Protect",
+      "name": "FIPS mode",
+      "status": "external",
+      "commands": [
+        "protect.cryptoStatus"
+      ],
+      "checked": "Unit and server tests. The same answers through OpenSSL as through the built-in code, and files made by each open with the other. No FIPS provider was on this machine, so FIPS mode itself was not run",
+      "gap": "A policy refuses to produce anything with algorithms outside the approved set. Run under an OpenSSL FIPS provider, the command line and server send all their cryptography through it. Folio ships no validated module, and the desktop app stays on its browser engine and JavaScript, which are not in FIPS mode."
+    },
+    {
+      "area": "Protect",
+      "name": "Content Credentials (C2PA)",
+      "status": "full",
+      "commands": [
+        "provenance.read",
+        "provenance.sign",
+        "provenance.remove"
+      ],
+      "checked": "The C2PA project's own reference library calls the result Trusted, through a chain of changes and with a time stamp, and catches tampering",
+      "gap": ""
+    },
+    {
+      "area": "Automate",
+      "name": "Action sequences (Action Wizard)",
+      "status": "full",
+      "commands": [
+        "workflow.actions",
+        "workflow.builtins",
+        "workflow.run",
+        "workflow.importSequence"
+      ],
+      "checked": "Unit tests, an action built and run in the running app, and all six sequences that come with Acrobat import with every step understood",
+      "gap": "A visual builder with any command as a step, questions at run time, and import and export. Acrobat .sequ files import, with each step mapped to Folio's command for it, and a step of a kind Folio does not know is named rather than dropped."
+    },
+    {
+      "area": "Automate",
+      "name": "JavaScript: document scripts, actions, and a console",
+      "status": "full",
+      "commands": [
+        "script.list",
+        "script.setDocument",
+        "script.setAction",
+        "script.run"
+      ],
+      "checked": "Unit tests, in a QuickJS sandbox with limits on memory and time",
+      "gap": ""
+    },
+    {
+      "area": "Automate",
+      "name": "JavaScript debugger",
+      "status": "full",
+      "commands": [
+        "script.debug"
+      ],
+      "checked": "In real Electron: stepping in, over, out and back, breakpoints, variables and watches",
+      "gap": "Different in kind: a script runs once in its sandbox with each step recorded, and the debugger moves through that record. So it can step backward, but a change made while paused does not feed back in."
+    },
+    {
+      "area": "Automate",
+      "name": "Custom tool sets",
+      "status": "full",
+      "commands": [],
+      "checked": "In real Electron: saved by name, switched between, and moved between machines as a file",
+      "gap": ""
+    },
+    {
+      "area": "Automate",
+      "name": "Batch processing",
+      "status": "full",
+      "commands": [
+        "workflow.run"
+      ],
+      "checked": "Unit tests, the real command line over a mixed folder, and a batch in the running app, with one file failing on purpose",
+      "gap": ""
+    },
+    {
+      "area": "Automate",
+      "name": "Plug-in SDK",
+      "status": "partial",
+      "commands": [
+        "plugins.list"
+      ],
+      "checked": "Unit tests with real plug-in files, the real command line, and in real Electron: a plug-in's command changes a document, it shows no way to the network, and one that fails says why",
+      "gap": "Plug-ins add commands, from a folder an administrator names. In the desktop app they run sandboxed, so they cannot reach files or the network. They cannot add to the interface beyond their commands, and Acrobat plug-ins (.api) do not load."
+    },
+    {
+      "area": "Export",
+      "name": "Word",
+      "status": "partial",
+      "commands": [
+        "export.docx",
+        "export.doc"
+      ],
+      "checked": "37 PDFs from several sources, including Word, Excel, PowerPoint and Folio, exported and then saved as PDF by real Word: all opened, at the same number of pages and page sizes; a median of 100% of words, 94.8% of them within 1 point of where they were and 100% within 3 points. The weakest six, decks and letters, have 56 to 80% within 3 points (tools/word_export_check.py). Exported from the running app. .docx read back with python-docx. .doc opened in real Word, which found the paragraphs, styles, tables, pictures and page size, on files up to 1,453 paragraphs: tools/office-fidelity/doc_export_check.py",
+      "gap": "Forms, columns, turned text and pages drawn with lines and boxes are kept as laid out: each page at its size, text in boxes fixed where it stood, lines and boxes as shapes, pictures in place, all of it editable, though text does not flow from box to box. Other documents flow, with headings, paragraphs, lists and tables rebuilt. A document whose owner forbids copying is not exported, as Acrobat holds too. Word 97-2003 files flow only."
+    },
+    {
+      "area": "Export",
+      "name": "WordPerfect",
+      "status": "partial",
+      "commands": [
+        "export.wpd"
+      ],
+      "checked": "LibreOffice's WordPerfect import opens all 38 files made from a corpus: a median of 100% of the PDF's words, and 32 of 36 at 95% or more, the rest letter-spaced headings counted apart. A Word-made sample comes back with its footnotes, header, page numbering, table, bold, italic and underline, its fonts, sizes, alignment and margins (tools/wpd_check.py). Characters go by WordPerfect's own sets as LibreOffice reads them (tools/wpd_charset_probe.py). Exported from the running app",
+      "gap": "WordPerfect 6.1 and later files: flowing text with its fonts, sizes, bold, italic, underline, alignment, indents and spacing as direct formatting, tables, the running header and footer, page numbering and footnotes. The export omits named styles, pictures, lines and boxes. Checked through LibreOffice only, as no copy of WordPerfect was there."
+    },
+    {
+      "area": "Export",
+      "name": "Excel, and XML Spreadsheet",
+      "status": "partial",
+      "commands": [
+        "export.xlsx",
+        "export.xmlSpreadsheet"
+      ],
+      "checked": "Read back with openpyxl",
+      "gap": "Tables are found from layout, so unusual tables may split wrongly."
+    },
+    {
+      "area": "Export",
+      "name": "PowerPoint",
+      "status": "partial",
+      "commands": [
+        "export.pptx"
+      ],
+      "checked": "Read back with python-pptx, and through real PowerPoint and Ghostscript to look at",
+      "gap": "Text, pictures, lines, shapes and gradients, each one that can be selected and changed, in the order they were painted. Text stays in a box for each block. Patterns and mesh shadings do not carry over, and clips only shape gradients."
+    },
+    {
+      "area": "Export",
+      "name": "RTF, plain text and XML",
+      "status": "full",
+      "commands": [
+        "export.rtf",
+        "export.text",
+        "export.xml"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Export",
+      "name": "CSV",
+      "status": "full",
+      "commands": [
+        "export.csv"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Export",
+      "name": "HTML: single page, multiple pages, with navigation",
+      "status": "full",
+      "commands": [
+        "export.html"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Export",
+      "name": "JPEG, PNG and TIFF",
+      "status": "full",
+      "commands": [
+        "export.jpeg",
+        "export.png",
+        "export.tiff"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Export",
+      "name": "JPEG 2000",
+      "status": "full",
+      "commands": [
+        "export.jp2"
+      ],
+      "checked": "Decoded back by pdf.js",
+      "gap": ""
+    },
+    {
+      "area": "Export",
+      "name": "Export all images",
+      "status": "full",
+      "commands": [
+        "export.images"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Export",
+      "name": "PostScript and EPS",
+      "status": "full",
+      "commands": [
+        "export.ps",
+        "export.eps"
+      ],
+      "checked": "Each Ghostscript drew from Folio's PostScript compared with its PDF, plate by plate on samples and across 391 real files, none ending in a PostScript error: tools/postscript_check.py",
+      "gap": "Fonts go as outlines, not as the original font programs. Transparent areas are flattened first."
+    },
+    {
+      "area": "OCR and scanning",
+      "name": "Recognize text, keeping the page image",
+      "status": "full",
+      "commands": [
+        "ocr.analyze",
+        "ocr.run"
+      ],
+      "checked": "Offline in Node and in the browser, on real renders",
+      "gap": ""
+    },
+    {
+      "area": "OCR and scanning",
+      "name": "Deskew and clean up",
+      "status": "full",
+      "commands": [
+        "ocr.run"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "OCR and scanning",
+      "name": "Review and correct suspect words",
+      "status": "full",
+      "commands": [
+        "ocr.suspects",
+        "ocr.correct"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "OCR and scanning",
+      "name": "Remove recognized text",
+      "status": "full",
+      "commands": [
+        "ocr.remove"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "OCR and scanning",
+      "name": "Recognition languages",
+      "status": "full",
+      "commands": [
+        "ocr.run",
+        "ocr.languages",
+        "ocr.installLanguage"
+      ],
+      "checked": "Against a local server: fetched only when asked and only where the network is allowed, what is not language data refused, and text read with data kept in two places. In real Electron from a file. The public address itself was not fetched in testing",
+      "gap": "English comes with Folio, and the others are fetched when someone asks, or taken from a file."
+    },
+    {
+      "area": "OCR and scanning",
+      "name": "ClearScan (font-matched editable output)",
+      "status": "full",
+      "commands": [
+        "ocr.run"
+      ],
+      "checked": "A noisy 300 dpi page rebuilt from its own letters: every word read the same in pdf.js and pdfminer, Ghostscript draws it, and it came out closer to the clean page than the scan itself, at a seventh of its size: tools/clearscan-check.ts",
+      "gap": ""
+    },
+    {
+      "area": "Optimize",
+      "name": "Reduce file size, with presets and detailed settings",
+      "status": "full",
+      "commands": [
+        "optimize.run"
+      ],
+      "checked": "Sizes compared, and pixel differences bounded",
+      "gap": ""
+    },
+    {
+      "area": "Optimize",
+      "name": "Audit space usage",
+      "status": "full",
+      "commands": [
+        "optimize.audit"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Optimize",
+      "name": "Fast web view (linearization)",
+      "status": "full",
+      "commands": [
+        "optimize.linearize"
+      ],
+      "checked": "qpdf reports the result as linearized",
+      "gap": ""
+    },
+    {
+      "area": "Standards",
+      "name": "Preflight against PDF/A, PDF/X, PDF/UA, PDF/E and PDF/VT",
+      "status": "partial",
+      "commands": [
+        "preflight.profiles",
+        "preflight.run",
+        "preflight.checks",
+        "preflight.runProfile",
+        "preflight.kfpProfiles",
+        "preflight.runKfp",
+        "preflight.fixKfp",
+        "fonts.embed"
+      ],
+      "checked": "Set beside veraPDF, the reference validator, on 300 real PDFs for PDF/A and PDF/UA. See docs/verification.md for where they differ. PDF/X, PDF/E and PDF/VT have no such check. Profiles written, kept and run in real Electron. Acrobat's own eight .kfp packages load, with 2,800 of their 3,544 rule uses answered, and all 249 of their profiles that make changes ran on a real file, with qpdf, pypdf and pdfminer reading every result without fault",
+      "gap": "Folio's own rule sets, and profiles people write from them, with 21 checks of their own and every rule raised, lowered or turned off. Acrobat .kfp profiles load and run, and say which rules they could not answer. Their fixups run where Folio has a counterpart, which is 844 of the 1,333 uses in Acrobat's packages, among them removing and flattening annotations and fields, colors, pictures, fonts, transparency, versions and boxes. The rest, such as replacing missing glyphs, overprint settings and spot color names, are named in the report rather than skipped."
+    },
+    {
+      "area": "Standards",
+      "name": "Document inventory",
+      "status": "full",
+      "commands": [
+        "preflight.inventory"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Standards",
+      "name": "Convert to PDF/A",
+      "status": "partial",
+      "commands": [
+        "standards.pdfa"
+      ],
+      "checked": "veraPDF on 300 real PDFs: see docs/verification.md for the counts, by flavor",
+      "gap": "Reports what it could not fix, and says so rather than claiming success. An sRGB output intent is built in, and a CMYK one too. For PDF/A-1, what overlaps becomes a picture, and everything else stays as it was. Two fonts in that sample could not be read by veraPDF itself."
+    },
+    {
+      "area": "Standards",
+      "name": "Convert to PDF/X",
+      "status": "partial",
+      "commands": [
+        "standards.pdfx"
+      ],
+      "checked": "The 300 real PDFs through each version, and read again by pikepdf against the main rules: tools/pdfx_check.py. No reference validator for PDF/X is at hand. See docs/verification.md",
+      "gap": "Embeds fonts, flattens transparency and merges layers for the versions without them, and turns colors, gradients, patterns and pictures into press inks for PDF/X-1a. Comments that print join the page. Reports what is left, rather than declaring what the file does not meet. With no profile given it states a generic one that stands for no real press, so a printer's own should be used. Halftone rules are not evaluated."
+    },
+    {
+      "area": "Standards",
+      "name": "Convert to PDF/UA",
+      "status": "partial",
+      "commands": [
+        "standards.pdfua"
+      ],
+      "checked": "veraPDF on 300 real PDFs: 184 of 296 conform, and most others have figures that need alternate text from a person. Not run through PAC, and no person reviewed the tags",
+      "gap": "As good as its automatic tags. A person should review the result."
+    },
+    {
+      "area": "Standards",
+      "name": "Droplets",
+      "status": "full",
+      "commands": [],
+      "checked": "Unit tests and the real command line, with the droplet's script run on a file",
+      "gap": "Different in kind: a small script to drop files on, or folio watch on a folder."
+    },
+    {
+      "area": "Accessibility",
+      "name": "Read a script with multiple voices",
+      "status": "partial",
+      "commands": [
+        "speech.podcast"
+      ],
+      "checked": "Unit tests exercise speaker assignment and check the audio from the Windows speech engine",
+      "gap": "Reads a script you provide using installed voices and saves it as WAV. Voice availability depends on the operating system."
+    },
+    {
+      "area": "Accessibility",
+      "name": "Full check with a report",
+      "status": "full",
+      "commands": [
+        "a11y.check"
+      ],
+      "checked": "Unit tests and driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Accessibility",
+      "name": "Automatic tagging",
+      "status": "partial",
+      "commands": [
+        "a11y.autotag"
+      ],
+      "checked": "Unit tests, and set against the tags real Word, Excel and PowerPoint wrote into 28 PDFs, with those tags taken out first and pikepdf and pdfminer reading both (tools/tagging_check.py). Word by word, 83% land in the same kind of block as Word put them in, and 63% for PowerPoint. Excel tags every cell as a paragraph where Folio says table cell, so 7% agree there",
+      "gap": "Heuristics for headings, lists, tables and figures. Of the list items Office marked, Folio finds 54%, and nearly every list it finds is one. Where the two disagree about headings, it is mostly titles and names in large type, which Word tags as paragraphs and Folio as headings, and slide titles in small type, which PowerPoint tags as headings and Folio does not. A person should review the result."
+    },
+    {
+      "area": "Accessibility",
+      "name": "Fix common problems",
+      "status": "full",
+      "commands": [
+        "a11y.fix"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Accessibility",
+      "name": "Edit tags and reading order",
+      "status": "full",
+      "commands": [
+        "a11y.tree",
+        "a11y.setTag",
+        "a11y.moveTag",
+        "a11y.deleteTag",
+        "a11y.readingOrder"
+      ],
+      "checked": "Unit tests, and numbered boxes on the page in real Electron",
+      "gap": ""
+    },
+    {
+      "area": "Accessibility",
+      "name": "Alternate text for figures",
+      "status": "full",
+      "commands": [
+        "a11y.figures",
+        "a11y.setTag"
+      ],
+      "checked": "Unit tests set alternate text and read it back",
+      "gap": ""
+    },
+    {
+      "area": "Accessibility",
+      "name": "Make Accessible sequence",
+      "status": "full",
+      "commands": [
+        "workflow.run"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Compare",
+      "name": "Compare two versions, with a report",
+      "status": "full",
+      "commands": [
+        "compare.run"
+      ],
+      "checked": "Unit tests, and all three views driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Print production",
+      "name": "Inks and separation preview",
+      "status": "full",
+      "commands": [
+        "production.inks",
+        "production.separation",
+        "production.inkLimit",
+        "production.plates",
+        "production.overprintPreview",
+        "production.inspect"
+      ],
+      "checked": "Plates against Ghostscript's on samples: at worst 0.4% of pixels, on anti-aliased edges only: tools/separations_check.py. Driven in real Electron",
+      "gap": ""
+    },
+    {
+      "area": "Print production",
+      "name": "Convert colors",
+      "status": "full",
+      "commands": [
+        "production.convertColors"
+      ],
+      "checked": "Against LittleCMS, the reference color engine, on a real press profile and on each kind of profile: within half a level of 255 on every intent, with and without black point compensation",
+      "gap": "True ICC conversions when a profile is given, and simple device conversions otherwise. Pictures come out losslessly compressed, so a JPEG grows."
+    },
+    {
+      "area": "Print production",
+      "name": "Ink manager",
+      "status": "full",
+      "commands": [
+        "production.spotsToProcess",
+        "production.aliasInks"
+      ],
+      "checked": "Unit tests. Densities and kinds of ink set in real Electron, where they go into trapping",
+      "gap": ""
+    },
+    {
+      "area": "Print production",
+      "name": "Fix hairlines",
+      "status": "full",
+      "commands": [
+        "production.hairlines"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Print production",
+      "name": "Printer marks",
+      "status": "full",
+      "commands": [
+        "production.marks"
+      ],
+      "checked": "Unit test against the engine and the pdf.js oracle",
+      "gap": ""
+    },
+    {
+      "area": "Print production",
+      "name": "Trapping",
+      "status": "full",
+      "commands": [
+        "production.trapped",
+        "production.trapPreset",
+        "production.trap"
+      ],
+      "checked": "Unit tests, the plates of a trapped file against Ghostscript's, and presets and trapping driven in real Electron",
+      "gap": "Traps are worked out where colors meet, and drawn into the file. Where a press's own software traps, it can be left to that, as Acrobat does."
+    },
+    {
+      "area": "Print production",
+      "name": "Transparency flattening",
+      "status": "full",
+      "commands": [
+        "production.transparency",
+        "production.flatten"
+      ],
+      "checked": "Each page drawn before and after in Ghostscript: of 60 real files with transparency, 47 within 1%, and the rest differ by how Ghostscript and pdf.js draw the original: tools/flatten_check.py",
+      "gap": "Parts with no transparency stay vector, and the rest becomes pictures at a chosen resolution, keeping its text searchable. Knockout groups are drawn as ordinary groups."
+    },
+    {
+      "area": "Print production",
+      "name": "JDF job definitions",
+      "status": "partial",
+      "commands": [
+        "production.jobTicket",
+        "production.readJobTicket"
+      ],
+      "checked": "Read back by Folio's and Python's XML parsers. Not checked against the JDF schema or a press workflow",
+      "gap": "Writes a job ticket for a document, and reads what one asks for. Nothing submits them to a press."
+    },
+    {
+      "area": "Rich media",
+      "name": "Embed video and sound",
+      "status": "full",
+      "commands": [
+        "media.add",
+        "media.list",
+        "media.extract",
+        "media.settings"
+      ],
+      "checked": "Settings round-tripped. In real Electron: volume, repeats and missing controls honored, and a clip on the network untouched until someone says to play it. RichMedia and rendition clips of a real file listed and read out",
+      "gap": "Plays what the browser engine can, so Flash and older video formats are offered to save instead. Clips from the network need the desktop app."
+    },
+    {
+      "area": "Rich media",
+      "name": "3D content (U3D, PRC)",
+      "status": "partial",
+      "commands": [
+        "media.list3d",
+        "media.extract3d",
+        "media.model3d",
+        "media.export3d",
+        "media.picture3d",
+        "media.geometry3d",
+        "media.add3d"
+      ],
+      "checked": "U3D: 15 models written by MeshLab through the reference U3D library read exactly, every position, face with its winding and corner color, with the source mesh as truth. PRC: 14 models written by Asymptote, an independent PRC writer, held to their sources: tessellations position by position and face by face, patches by their control points (compressed ones as the writer rounds them), spheres, cylinders, discs and tubes by every position's distance from the true shape, lines against Asymptote's own curves; 1,120 damaged copies read as far as they went or refused plainly. OBJ and STL written from both read back in MeshLab with the same faces, area, size, volume, colors and lines. PDFs with models put on pages are sound to qpdf, pypdf and pdfminer. The 3D view was driven in real Electron with both, each model opening from the camera of the view its PDF gives it, what WebGL draws matching the core's own picture from that camera (overlap 0.997 or more), and other views chosen by name, from a point and parallel, one hiding a part. PDFs Folio writes give the default view the picture's own camera, which pikepdf reads and projects to where the picture draws the model. One real CAD export was tried: SolidWorks' 3D PDF of NIST's container assembly reads in its three configurations; it opens in its own view, \"General\", showing the full configuration with exactly the 20 parts of the PDF's own bill of materials in the colors of SolidWorks' own pictures; each of the six views SolidWorks drew a picture of lies over that picture, drawn by Ghostscript, by 0.967 to 0.988 once one framing is applied to all, \"Internal components\" hiding the enclosure as its picture does; and its view in real Electron passed 28 checks, choosing views and configurations among them. Cones, tori and trimmed faces, which Asymptote does not write, were tried only on faces built in tests, and no U3D file from another writer was tried",
+      "gap": "Reads U3D (ECMA-363) and PRC (ISO 14739-1) models with their colors, opens them as the PDF's view says (ISO 32000 13.6.4: the camera, parallel or from a point; which parts show, how opaque and where; the configuration; the background, render mode and lighting), offers the PDF's other views by name, in the 3D view and to every command that reads a model, and draws them in 3D: turning any way, zooming, wire frame and outlines, size, area, volume, and measuring between points. From PRC: the assembly with its placements, the colors it gives its parts and the configurations it is made in (the one the view shows, or another chosen in the view or by command, drawn with the parts its own view shows), the data newer writers describe in their schemas, the writer's tessellations, and exact B-rep faces on NURBS, planes, spheres, cylinders, cones, tori, ruled and swept surfaces, trimmed or not, with the compressed Bezier faces Asymptote writes, and wires and points. Writes models out as OBJ or STL and as pictures, and puts U3D and PRC models on pages with a picture for other readers. Not read: PRC's highly compressed tessellations, compressed B-rep beyond Bezier faces, the exact B-rep of the CAD export tried (its parts are drawn from the triangles it also holds), PMI markup, PRC's own views, fill patterns, and colors an assembly gives single faces, which are stepped over or stop the section they are in, with the reason said; U3D normals, specular colors and texture coordinates are read past; textures are not drawn. Of the PDF's views, not drawn: a camera taken from a U3D file's own view node (a camera fitted to the model stands in), cross sections, colored lighting schemes (all are lit white from the camera, None unlit), and render modes beyond solid, wire frame, edges and outlines; views are applied to the model as the file gives it, whatever NR says. The size at which a 3D reader shows a view was not compared with one: SolidWorks' pictures of its views are framed by SolidWorks."
+    },
+    {
+      "area": "Enterprise and administration",
+      "name": "Lock features by policy (FeatureLockDown)",
+      "status": "full",
+      "commands": [],
+      "checked": "Parser tested, and the policy file used by the Electron smoke test",
+      "gap": "Different in kind: Group Policy templates and a machine policy file, with Folio's own settings."
+    },
+    {
+      "area": "Enterprise and administration",
+      "name": "Server: roles, documents, versions and sharing",
+      "status": "full",
+      "commands": [],
+      "checked": "Server tests",
+      "gap": ""
+    },
+    {
+      "area": "Enterprise and administration",
+      "name": "Search documents in a shared space",
+      "status": "partial",
+      "commands": [],
+      "checked": "Server tests cover access, indexing and search after a document update",
+      "gap": "The server API matches words in extracted page text. Scanned pages need text recognition first."
+    },
+    {
+      "area": "Enterprise and administration",
+      "name": "Single sign-on with OpenID Connect",
+      "status": "full",
+      "commands": [],
+      "checked": "Tested against a stand-in identity provider, with the desktop window path not exercised",
+      "gap": ""
+    },
+    {
+      "area": "Enterprise and administration",
+      "name": "Audit log that shows tampering, with retention",
+      "status": "full",
+      "commands": [],
+      "checked": "Server tests and driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Enterprise and administration",
+      "name": "Encryption of stored documents",
+      "status": "full",
+      "commands": [],
+      "checked": "Server tests, including detection of altered files",
+      "gap": ""
+    },
+    {
+      "area": "Enterprise and administration",
+      "name": "Metrics and health checks",
+      "status": "full",
+      "commands": [],
+      "checked": "Server tests",
+      "gap": ""
+    },
+    {
+      "area": "Enterprise and administration",
+      "name": "Administration screens",
+      "status": "full",
+      "commands": [],
+      "checked": "Driven in the running app",
+      "gap": ""
+    },
+    {
+      "area": "Enterprise and administration",
+      "name": "Installers (MSI, NSIS, DMG, AppImage, DEB)",
+      "status": "external",
+      "commands": [],
+      "checked": "MSI and NSIS built on Windows, and the packaged app run and checked. The installers themselves were not run",
+      "gap": "Unsigned, so Windows will warn until a code signing certificate is used. DMG, AppImage and DEB must be built on those systems, and have not been."
+    },
+    {
+      "area": "Enterprise and administration",
+      "name": "Automatic updates",
+      "status": "external",
+      "commands": [],
+      "checked": "Checking signatures and downloads ran in real Electron against a stand-in host, including tampered files. Installing was not run, to avoid changing this machine",
+      "gap": "Needs a place to publish releases and a signing key, set by policy. See docs/deployment.md."
+    },
+    {
+      "area": "Enterprise and administration",
+      "name": "Interface in 28 languages",
+      "status": "partial",
+      "commands": [],
+      "checked": "A test checks every string in every language, and that each list runs in step with the table. Driven in Japanese, Swedish and Chinese in the running app, and in Arabic and Hebrew, where the window mirrors with the tool rail at the right edge, the pages keep their own direction, and nothing runs off the window. Not reviewed by native speakers",
+      "gap": "Twenty-seven languages besides English, for the app's main words, with Arabic and Hebrew read from the right. Command names, and many messages, stay in English, and an English sentence keeps its own direction among Arabic or Hebrew ones."
+    },
+    {
+      "area": "Enterprise and administration",
+      "name": "Shell thumbnails, preview handler and browser plug-ins",
+      "status": "external",
+      "commands": [
+        "export.thumbnail"
+      ],
+      "checked": "The thumbnail and preview handlers ran by direct calls, through their real interfaces. They were not registered with Explorer, since that changes this machine",
+      "gap": "Windows handlers in deploy/windows/shell, which need building and registering by an administrator, and a thumbnailer entry for Linux desktops. Browsers show PDFs themselves, and the extension sends them on."
+    },
+    {
+      "area": "Enterprise and administration",
+      "name": "Cloud storage connectors (Dropbox, OneDrive and others)",
+      "status": "external",
+      "commands": [],
+      "checked": "WebDAV ran in real Electron against a stand-in. OneDrive, Dropbox and Google Drive are unit-tested against stand-ins built from their documentation. No real account was used",
+      "gap": "WebDAV, Nextcloud and ownCloud work with an address and password. The others need an application registered with each service. Desktop app only."
+    },
+    {
+      "area": "Enterprise and administration",
+      "name": "Send by email from the app",
+      "status": "full",
+      "commands": [],
+      "checked": "Server tests, with the message taken apart by Python's own mail parser, and the file forgotten once it is sent",
+      "gap": "Sends a copy as an attachment up to a size an administrator sets, or a link by sharing. Delivery depends on the mail settings under Email delivery."
+    },
+    {
+      "area": "Enterprise and administration",
+      "name": "Full preferences set",
+      "status": "partial",
+      "commands": [],
+      "checked": "Driven in the running app",
+      "gap": "The settings that apply to Folio's features. Acrobat has many more categories."
+    }
+  ],
+  "beyond": [
+    {
+      "name": "Shared commands",
+      "text": "Each command is defined once, and that gives the app's form, the command line and the server API. Some commands require desktop features or a configured server."
+    },
+    {
+      "name": "Runs in a browser with no install",
+      "text": "The same engine and interface run in a browser tab, on the same document code path as the desktop app."
+    },
+    {
+      "name": "Self-hosted",
+      "text": "Organizations can host shared reviews, signature requests, forms and document search on their own server."
+    },
+    {
+      "name": "Evidence in the audit log",
+      "text": "Every record is chained to the one before it, so an altered or removed record shows up on verification."
+    },
+    {
+      "name": "Isolation by default",
+      "text": "Server commands run in worker threads with deadlines and memory limits, and document scripts run in QuickJS with no host objects."
+    },
+    {
+      "name": "The desktop page never holds a sign-in",
+      "text": "Server tokens stay in the main process, encrypted at rest, and the page reaches only the signed-in server's API."
+    },
+    {
+      "name": "Signers' pages work without scripts",
+      "text": "Signing needs no account and no plug-in, and works with scripts off. Drawing a signature is an addition when scripts are on."
+    },
+    {
+      "name": "Open formats for everything it saves",
+      "text": "Workflows are JSON, search indexes are plain files, and exports are standard formats."
+    },
+    {
+      "name": "A coverage report that fails its build",
+      "text": "This table is checked by a test against the commands that exist."
+    }
+  ]
+}

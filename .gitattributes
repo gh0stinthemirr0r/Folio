@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ico binary
+*.png binary
+*.jpg binary
+*.ttf binary
+*.otf binary
+*.u3d binary
+*.prc binary
+*.pdf binary
+*.pptx binary

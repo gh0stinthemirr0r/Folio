@@ -1,0 +1,124 @@
+%!PS-Adobe-3.0
+%%Title: Paths, strokes and clips
+%%Pages: 2
+%%BoundingBox: 0 0 612 792
+%%EndComments
+%%Page: 1 1
+% Arcs of every kind, and the corners they round.
+gsave 60 700 translate
+newpath 0 0 30 0 90 arc 2 setlinewidth stroke
+newpath 80 0 30 0 90 arcn 1 0 0 setrgbcolor stroke
+newpath 160 0 30 45 315 arc closepath 0 0 1 setrgbcolor stroke
+newpath 240 0 moveto 270 30 30 270 180 arcn 0 0.6 0 setrgbcolor stroke
+0 setgray
+newpath 320 -30 moveto 380 -30 380 30 20 arct 380 30 lineto stroke
+newpath 420 -30 moveto 480 -30 480 30 10 arcto 4 { pop } repeat 480 30 lineto stroke
+grestore
+
+% Lines of each cap and join, thick enough to see, with a thin line down the middle.
+/sample { % cap join miter
+  setmiterlimit setlinejoin setlinecap
+  16 setlinewidth newpath 0 0 moveto 40 50 lineto 80 0 lineto stroke
+  0.5 setlinewidth 1 0 0 setrgbcolor newpath 0 0 moveto 40 50 lineto 80 0 lineto stroke
+  0 setgray
+} def
+gsave 40 580 translate
+0 0 10 sample 110 0 translate 1 1 10 sample 110 0 translate 2 2 10 sample 110 0 translate 0 0 1 sample 110 0 translate 2 0 3 sample
+grestore
+
+% A sharp angle, inside and outside its miter limit.
+gsave 40 500 translate
+10 setlinewidth
+10 setmiterlimit newpath 0 0 moveto 80 0 lineto 0 20 lineto stroke
+100 0 translate 3 setmiterlimit newpath 0 0 moveto 80 0 lineto 0 20 lineto stroke
+100 0 translate 10 setmiterlimit newpath 0 0 moveto 80 0 lineto 0 20 lineto closepath stroke
+100 0 translate 1 setlinejoin newpath 0 0 moveto 80 0 lineto 0 20 lineto closepath stroke
+grestore
+
+% Dashes: with a phase, odd lengths, round caps, along a curve, and around a closed path.
+gsave 40 460 translate 4 setlinewidth
+[10 5] 0 setdash newpath 0 0 moveto 500 0 lineto stroke
+0 -15 translate [10 5] 7 setdash newpath 0 0 moveto 500 0 lineto stroke
+0 -15 translate [10] 3 setdash newpath 0 0 moveto 500 0 lineto stroke
+0 -15 translate [10 5 2] 0 setdash newpath 0 0 moveto 500 0 lineto stroke
+0 -15 translate 1 setlinecap [0 10] 0 setdash newpath 0 0 moveto 500 0 lineto stroke
+0 -15 translate 2 setlinecap [5 12] 0 setdash newpath 0 0 moveto 500 0 lineto stroke
+0 setlinecap 0 -30 translate [8 4] 0 setdash newpath 0 0 moveto 100 40 200 -40 300 0 curveto stroke
+320 -20 translate [8 4] 0 setdash newpath 0 0 moveto 80 0 lineto 80 40 lineto 0 40 lineto closepath stroke
+grestore
+
+% A pen that the matrix bends, a pen with no width, and one too thin to see.
+gsave 40 300 translate
+gsave 3 1 scale 6 setlinewidth newpath 10 0 moveto 30 40 lineto 50 0 lineto stroke grestore
+200 0 translate gsave 30 rotate 1 3 scale 4 setlinewidth newpath 0 0 moveto 40 10 lineto stroke grestore
+100 0 translate 0 setlinewidth newpath 0 0 moveto 60 40 lineto stroke
+80 0 translate 0.1 setlinewidth newpath 0 0 moveto 60 40 lineto stroke
+80 0 translate 1 setlinecap 8 setlinewidth newpath 20 20 moveto 20 20 lineto stroke
+40 0 translate 2 setlinecap newpath 20 20 moveto 20 20 lineto stroke
+40 0 translate 0 setlinecap newpath 20 20 moveto 20 20 lineto stroke
+grestore
+
+% Filling by each rule.
+/star { newpath 50 100 moveto 79 10 lineto 2 66 lineto 98 66 lineto 21 10 lineto closepath } def
+gsave 40 170 translate star 0.5 0.7 1 setrgbcolor fill 120 0 translate star eofill 120 0 translate star gsave 1 0.8 0.3 setrgbcolor fill grestore 0 setgray 2 setlinewidth stroke grestore
+
+% Clipping, one inside another, and undoing it.
+gsave 400 170 translate
+gsave newpath 0 0 100 100 rectclip 1 0.8 0.8 setrgbcolor -50 -50 300 300 rectfill
+newpath 50 50 40 0 360 arc clip newpath 0.8 0.8 1 setrgbcolor -50 -50 300 300 rectfill
+grestore
+gsave star eoclip newpath 0 0.5 0 setrgbcolor 0 40 100 20 rectfill grestore
+0 0 0 setrgbcolor 0.5 setlinewidth 0 0 100 100 rectstroke
+grestore
+
+% What a path comes to.
+gsave 40 60 translate
+newpath 0 0 moveto 60 60 lineto 120 0 lineto 6 setlinewidth strokepath 0 0.6 0.6 setrgbcolor fill
+140 0 translate newpath 0 0 moveto 20 80 80 80 100 0 curveto flattenpath 2 setlinewidth 0 setgray stroke
+120 0 translate newpath 0 0 moveto 50 0 lineto 50 50 lineto closepath reversepath 1 0 0 setrgbcolor 2 setlinewidth stroke
+100 0 translate newpath 0 0 moveto 50 0 lineto 50 50 lineto closepath pathbbox 2 index sub exch 3 index sub exch 4 2 roll newpath moveto 1 index 0 rlineto 0 exch rlineto neg 0 rlineto closepath 0 0 1 setrgbcolor stroke
+grestore
+showpage
+
+%%Page: 2 2
+% Paths given as data.
+/up1 { 0 0 100 100 setbbox 10 10 moveto 90 10 lineto 90 90 lineto 10 90 lineto closepath } cvlit def
+gsave 40 660 translate up1 cvx ufill grestore
+gsave 160 660 translate 0.8 0 0 setrgbcolor up1 cvx ustroke grestore
+gsave 280 660 translate 0 0 0.8 setrgbcolor 4 setlinewidth up1 cvx [2 0 0 1 0 0] ustroke grestore
+gsave 500 660 translate newpath 0 0 moveto 50 50 lineto up1 cvx uappend 0 0.6 0 setrgbcolor stroke grestore
+% The same, in the encoded form: numbers in a string, and operators in another.
+/numbers <95 00 00 0C 00 00 00 00 00 00 00 00 00 00 00 64 00 00 00 64 00 00 00 0A 00 00 00 0A 00 00 00 5A 00 00 00 0A 00 00 00 5A 00 00 00 5A 00 00 00 0A 00 00 00 5A> def
+gsave 40 540 translate 0.5 setgray numbers <00 01 03 03 03 0A> 2 array astore ufill grestore
+% Rectangles, all at once.
+gsave 160 540 translate 0.7 0.3 0.1 setrgbcolor [0 0 30 30 40 0 30 30 80 0 30 30 0 40 30 30] rectfill 0 setgray [0 40 110 30] rectstroke grestore
+gsave 300 540 translate [0 0 40 100 60 0 40 100] rectclip 0.2 0.7 0.3 setrgbcolor 0 40 100 20 rectfill grestore
+gsave 420 540 translate 3 setlinewidth 10 20 80 60 [1 0 0.5 1 0 0] rectstroke grestore
+% Lines under a matrix a stroke should go through.
+gsave 40 420 translate 10 setlinewidth 20 20 80 60 rectstroke grestore
+gsave 160 420 translate 2 0.5 scale 10 setlinewidth 10 20 30 60 rectstroke grestore
+gsave 300 420 translate 1 0 0.5 1 0 0 6 array astore concat 10 setlinewidth 20 20 80 60 rectstroke grestore
+gsave 440 420 translate 1 setlinejoin 2 1 scale 10 setlinewidth 10 10 moveto 40 10 lineto 40 80 lineto stroke grestore
+% Saved clips.
+gsave 40 300 translate clipsave newpath 0 0 50 100 rectclip 1 0 0 setrgbcolor 0 0 100 50 rectfill cliprestore 0 0 1 setrgbcolor 0 50 100 50 rectfill grestore
+gsave 180 300 translate gstate /saved exch def newpath 0 0 50 100 rectclip /clipped gstate def saved setgstate 0 1 0 setrgbcolor 0 0 100 50 rectfill clipped setgstate 1 0 1 setrgbcolor 0 50 100 50 rectfill grestore
+gsave 320 300 translate save /sv exch def newpath 0 0 50 100 rectclip 0.3 setgray 0 0 100 50 rectfill sv restore 0.7 setgray 0 50 100 50 rectfill grestore
+gsave 460 300 translate newpath 0 0 50 100 rectclip initclip 0.5 0 0.5 setrgbcolor 0 0 100 50 rectfill grestore
+% Clipping to nothing, then more marks that must not show.
+gsave newpath 0 0 moveto clip 1 0 0 setrgbcolor 0 0 612 792 rectfill grestore
+gsave newpath clip 1 0 0 setrgbcolor 0 0 612 792 rectfill grestore
+% Marks on and past the edge of the page.
+0.8 0.9 0.8 setrgbcolor -20 -20 60 60 rectfill 572 752 60 60 rectfill
+0 setgray 5 setlinewidth -10 100 moveto 700 100 lineto stroke
+% Paths that do little.
+newpath 100 100 moveto fill
+newpath 200 100 moveto stroke
+newpath 100 200 moveto closepath stroke
+1 setlinecap 10 setlinewidth newpath 250 200 moveto closepath stroke
+0 setlinecap 10 setlinewidth newpath 300 200 moveto 300 200 lineto stroke
+newpath 350 200 moveto 350 200 lineto closepath stroke
+newpath fill
+newpath 400 200 moveto 450 200 lineto 450 240 lineto fill
+newpath 460 200 moveto 500 200 lineto 500 240 lineto stroke
+showpage
+%%EOF

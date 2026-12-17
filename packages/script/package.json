@@ -1,0 +1,12 @@
+{
+  "name": "@folio/script",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@folio/core": "*",
+    "acorn": "^8.19.0",
+    "quickjs-emscripten": "^0.31.0"
+  }
+}

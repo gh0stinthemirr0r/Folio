@@ -1,0 +1,435 @@
+%!PS-Adobe-3.0
+%%Title: What the language does
+% Prints what it works out. The expected text next to this file came from Ghostscript, and an interpreter must print the same.
+/say { = } def
+/say1 { 10 mul round 10 div = } def % Widths on a device of low resolution come out a little off.
+/line { (\n) print } def
+/title { (--- ) print print ( ---\n) print } def
+
+(numbers) title
+3 say 3.0 say -4.5 say 1e3 say 1.5E2 say 16#FF say 2#1010 say 8#777 say 36#Z say .5 say 5. say -.25 say
+1000000.0 say 123456.7 say 0.000123 say 1e-5 say 1.5e10 say 2147483647 say -2147483648 say
+1 3 div say 2 3 div say 10 2 div say 7 2 idiv say -7 2 idiv say 7 3 mod say -7 3 mod say 7 -3 mod say
+2 8 exp say 2 0.5 exp say 4 sqrt say 9 sqrt say 0 sqrt say
+3 4 add say 3 4.5 add say 1.5 1.5 add say 3 4 sub say 1.5 0.5 sub say 3 4 mul say 1.5 2 mul say
+5 neg say -5.5 neg say 5 abs say -5.5 abs say -5 abs say
+3.2 ceiling say -3.2 ceiling say 3.7 floor say -3.7 floor say 3.5 round say 4.5 round say -3.5 round say 3.7 truncate say -3.7 truncate say
+3 ceiling say 3 floor say 3 round say 3 truncate say
+0 sin say 30 sin say 90 sin say 180 sin say 270 sin say 0 cos say 60 cos say 90 cos say 180 cos say
+1 1 atan say 1 0 atan say 0 1 atan say -1 0 atan say 0 -1 atan say -1 -1 atan say
+1 ln say 10 ln say 100 log say 1000 log say
+3.7 cvi say -3.7 cvi say (42) cvi say (3.9) cvi say 3 cvr say (2.5) cvr say
+1 2 bitshift say 8 -2 bitshift say -1 1 bitshift say
+5 3 and say 5 3 or say 5 3 xor say 5 not say true false and say true false or say true false xor say true not say
+1 type say 1.0 type say 1 2 div type say 4 2 div type say 3 4 add type say 1.5 1.5 add type say true type say
+(a) type say /a type say [] type say {} type say 1 dict type say null type say mark type say /add load type say save type say currentfile type say
+1.5 cvi type say 2 cvr type say 2.5 floor type say 2 floor type say
+
+(comparing) title
+1 1 eq say 1 1.0 eq say 1 2 eq say (a) (a) eq say (a) /a eq say /a /a eq say (a) (b) eq say [1] [1] eq say null null eq say
+1 2 ne say 1 1 ne say 1 2 lt say 2 1 lt say 1 1 le say 2 1 gt say 1 1 ge say (a) (b) lt say (b) (a) gt say (a) (a) le say (abc) (abd) lt say (ab) (abc) lt say
+true true eq say true false eq say
+/d1 1 dict def d1 d1 eq say d1 1 dict eq say
+/ar [1 2 3] def ar ar eq say ar 0 3 getinterval ar eq say ar 0 2 getinterval ar eq say
+
+(the stack) title
+1 2 3 3 1 roll say say say 1 2 3 3 -1 roll say say say 1 2 3 3 2 roll say say say 1 2 3 2 1 roll say say say
+1 2 exch say say 1 dup say say 1 2 pop say 1 2 3 2 copy say say say say say
+1 2 3 1 index say say say say 1 2 3 0 index say say say say
+count say mark 1 2 3 counttomark say cleartomark count say
+clear 1 2 3 count say clear count say
+[ 1 2 3 ] length say [ ] length say mark 1 2 ] length say
+
+(arrays) title
+/a [1 2.5 (x) /y [1] {2}] def
+a length say a 0 get say a 1 get say a 2 get say a 3 get say a 4 get length say a 5 get length say
+3 array length say 3 array 0 get say
+/b 3 array def b 1 7 put b 1 get say b 0 get say
+/c [1 2 3 4 5] def c 1 3 getinterval length say c 1 3 getinterval 0 get say
+c 1 3 getinterval 0 99 put c 1 get say
+c 2 [7 8] putinterval c 2 get say c 3 get say c 4 get say
+[1 2 3] aload pop say say say
+1 2 3 3 array astore length say
+[1 2 3] [0 0 0 0] copy length say
+/d [0 0 0 0] def [1 2] d copy pop d 1 get say d 2 get say
+0 [1 2 3 4] { add } forall say
+[1 2 3] { 1 add } forall say say say
+[[1 2] [3 4]] { { say } forall } forall
+1 2 3 3 packedarray length say
+1 2 2 packedarray wcheck say currentpacking say
+
+(strings) title
+(abc) length say (abc) 0 get say (a\nb) length say (a\tb) 1 get say (a\\b) length say (a\(b\)c) length say (a(b)c) length say (\101\102) say (\1012) say (a\
+b) say
+<414243> say <41 42 43> say <414> say <~87cURD]i,"Ebo80~> say <~z~> length say <~zz~> length say
+/s 5 string def s length say s 0 get say s 0 65 put s 0 1 getinterval say
+(abcde) 1 3 getinterval say /t (xxxxx) 5 string copy def t say t 1 (AB) putinterval t say
+(hello world) (o w) search { say say say } if (hello) (z) search { (found) say } { say } ifelse
+(hello) (he) anchorsearch { say say } if (hello) (lo) anchorsearch { (found) say } { say } ifelse
+(hello) { say } forall
+(abc) (abc) 3 string copy pop pop
+123 10 string cvs say 1.5 10 string cvs say /name 10 string cvs say (str) 10 string cvs say true 10 string cvs say null 20 string cvs say /add load 20 string cvs say mark 20 string cvs say [1] 20 string cvs say
+255 16 10 string cvrs say 255 2 10 string cvrs say 10 10 10 string cvrs say 2.5 10 10 string cvrs say 35 36 3 string cvrs say
+(abc) cvn say (abc) cvn type say (abc) cvn xcheck say
+(12 34 add) cvx exec say
+(12 /x (s) [1]) token say say pop
+(/x (s) [1]) token pop say token pop say token pop say say
+() token say ( ) token say
+
+(names and execution) title
+/x xcheck say {x} xcheck say {x} cvlit xcheck say /x cvx xcheck say (s) xcheck say (s) cvx xcheck say 1 xcheck say /add load xcheck say [1] xcheck say [1] cvx xcheck say
+/n1 cvx type say
+/proc { 1 2 add } def proc say
+/proc load length say /proc load 0 get say /proc load 2 get type say
+{ 1 2 add } exec say
+3 4 /add load exec say
+1 2 /add cvx exec say
+{ { 1 } { 2 } true { pop } { exch pop } ifelse } exec exec say
+/f1 { 10 } def /f2 { f1 1 add } bind def /f1 { 20 } def f2 say
+/g1 { add } bind def /g1 load 0 get type say /g2 { add } def /g2 load 0 get type say
+/v 5 def /h1 { //v } def /h1 load 0 get say
+/v 6 def h1 say
+systemdict /add known say systemdict /nonesuch known say
+/z 1 def /z where { pop (where) say } if /nonesuch where { (no) say } { (not there) say } ifelse
+/z load say
+/w 1 def /w 2 store w say
+1 dict begin /w 3 def w say end w say
+1 dict begin /w 4 store w say end w say
+
+(dictionaries) title
+/dd 5 dict def dd length say dd maxlength say dd /a 1 put dd /a get say dd length say dd /a known say dd /b known say
+dd /a undef dd /a known say dd length say
+<< /p 1 /q 2 >> /q get say << 1 2 3 4 >> 3 get say << (s) 5 >> /s get say << /s 6 >> (s) get say << 1.0 7 >> 1 get say
+<< /x 1 >> dup /x 2 put /x get say
+<< /a 1 /b 2 >> length say
+0 << /a 1 /b 2 /c 3 >> { exch pop add } forall say
+<< /a 1 >> { pop type say } forall
+<< /a 1 >> << /b 2 /c 3 >> copy length say
+currentdict userdict eq say countdictstack say
+1 dict begin countdictstack say currentdict length say end
+3 array dictstack pop
+true << /t 1 >> exch { /t get say } { pop } ifelse
+1 dict dup /k (v) put begin k say end
+null 1 dict dup /k null put /k get eq say
+1 dict wcheck say 1 dict readonly wcheck say 1 dict rcheck say
+
+(loops and control) title
+0 1 1 3 { add } for say 0 1 -1 1 { add } for pop 3 -1 1 { } for say say say
+1 1 0 { (never) say } for
+0 0.5 1 { say } for
+0 0.1 1 { } for count { pop } repeat
+0 0 0.1 1 { pop 1 add } for say
+1 0 -0.25 { pop } for
+0 1 -0.25 0 { pop 1 add } for say
+0 3 { 1 add } repeat say
+0 { 1 add dup 3 eq { exit } if } loop say
+[1 2 3 4] { dup 3 eq { exit } if say } forall pop
+{ 1 exit 2 } loop say
+true { (t) say } if false { (f) say } if true { (a) } { (b) } ifelse say false { (a) } { (b) } ifelse say
+{ stop } stopped say { 1 } stopped say pop
+{ nonesuchname } stopped say
+{ { stop } stopped say stop } stopped say
+{ (a) 1 add } stopped say clear
+$error /errorname get say $error /command get type say
+{ 1 0 div } stopped say clear $error /errorname get say
+{ [1 2] 5 get } stopped say clear $error /errorname get say
+{ pop pop pop pop } stopped say clear $error /errorname get say
+{ 1 string 5 7 put } stopped say clear $error /errorname get say
+{ -1 array } stopped say clear $error /errorname get say
+{ /nonesuch load } stopped say clear $error /errorname get say
+{ end end end end } stopped say clear $error /errorname get say
+{ moveto } stopped say clear $error /errorname get say
+{ 1 2 lineto } stopped say clear $error /errorname get say
+{ [1] readonly 0 2 put } stopped say clear $error /errorname get say
+{ -1 sqrt } stopped say clear $error /errorname get say
+{ 0 ln } stopped say clear $error /errorname get say
+{ 0 0 atan } stopped say clear $error /errorname get say
+{ matrix 1 0 0 0 0 0 6 array astore invertmatrix } stopped say clear $error /errorname get say
+{ 1.5 array } stopped say clear $error /errorname get say
+{ 1 1.5 mod } stopped say clear $error /errorname get say
+{ 1 1.5 idiv } stopped say clear $error /errorname get say
+{ 1.5 1 bitshift } stopped say clear $error /errorname get say
+{ 1 true and } stopped say clear $error /errorname get say
+{ 1 true add } stopped say clear $error /errorname get say
+{ cleartomark } stopped say clear $error /errorname get say
+{ counttomark } stopped say clear $error /errorname get say
+{ exit } stopped say clear
+{ (abc) (z) get } stopped say clear $error /errorname get say
+{ 1 dict /a get } stopped say clear $error /errorname get say
+$error /newerror get say
+/errordict where pop /errordict get /undefined known say
+
+(saving) title
+/m1 1 def /arr [1 2 3] def /str (abc) def /dct 2 dict def
+save /sv exch def
+/m1 2 def arr 0 9 put str 0 88 put dct /k 1 put /newkey 1 def
+m1 say arr 0 get say str 0 get say dct /k known say /newkey where { pop true } { false } ifelse say
+sv restore
+m1 say arr 0 get say str 0 get say dct /k known say /newkey where { pop true } { false } ifelse say
+save /s1 exch def save /s2 exch def /m1 5 def s1 restore m1 say
+{ s2 restore } stopped say clear $error /errorname get say
+save dup /sv exch def type say sv restore
+currentglobal say true setglobal currentglobal say /gg 1 dict def false setglobal gg gcheck say 1 dict gcheck say 1 gcheck say
+gsave 2 setlinewidth save /s3 exch def 5 setlinewidth s3 restore currentlinewidth say grestore currentlinewidth say
+gsave 3 setlinewidth save /s4 exch def 6 setlinewidth gsave 7 setlinewidth grestore currentlinewidth say grestore currentlinewidth say s4 restore currentlinewidth say grestore currentlinewidth say
+
+(what access does) title
+[1] readonly wcheck say [1] readonly rcheck say (s) readonly wcheck say [1] executeonly rcheck say (s) noaccess rcheck say [1] wcheck say
+{ (s) readonly 0 65 put } stopped say clear $error /errorname get say
+{ 1 dict readonly /a 1 put } stopped say clear $error /errorname get say
+{ systemdict /a 1 put } stopped say clear $error /errorname get say
+
+(files) title
+/f (\(x y\) 12 /n) def
+f cvx token say say
+/fx currentfile def fx type say fx xcheck say
+currentfile cvx xcheck say
+/rd (abc def) def
+/in rd 0 () /SubFileDecode filter def
+in read say say in read say say in 3 string readstring say say in 10 string readstring say say in read say
+/in (line one\nline two\r\nend) 0 () /SubFileDecode filter def
+in 20 string readline say say in 20 string readline say say in 20 string readline say say
+/in (41 42) /ASCIIHexDecode filter def in read say say in read say say in read say
+/in (87cUR~>) /ASCII85Decode filter def in 10 string readstring say say
+/in (414243) 0 () /SubFileDecode filter def in 2 string readhexstring say say
+<024142 43FE44 80> /RunLengthDecode filter 10 string readstring say say
+/in (abc) 1 () /SubFileDecode filter def in 10 string readstring say say
+/in (abXYcdXYef) 0 (XY) /SubFileDecode filter def in 10 string readstring say say
+/in (abXYcdXYef) 1 (XY) /SubFileDecode filter def in 10 string readstring say say
+/in (abc) /ReusableStreamDecode filter def in 10 string readstring say say in resetfile in 10 string readstring say say
+/out 20 string def
+/w out /ASCIIHexEncode filter def w 65 write w 66 write w closefile out 0 5 getinterval say
+/w out /ASCII85Encode filter def w (abcd) writestring w closefile out 0 7 getinterval say
+/scratch (scratch.tmp) (w) file def scratch (written) writestring scratch closefile
+/scratch (scratch.tmp) (r) file def scratch 20 string readstring say say scratch closefile
+(scratch.tmp) status { pop pop pop say } { (no such file) say } ifelse
+(scratch.tmp) deletefile (scratch.tmp) status say
+{ (no such file here) (r) file } stopped say clear $error /errorname get say
+/in (abcdef) 0 () /SubFileDecode filter def in read pop pop in bytesavailable type say
+
+(procedures from text) title
+(1 2 add) cvx exec say
+{ (a) (b) } exec say say
+/q (1 2 add) def q cvx exec say
+/countit 0 def /inc { /countit countit 1 add def } def inc inc countit say
+
+(matrices and points) title
+matrix length say matrix 0 get say matrix 1 get say matrix 0 get type say
+/show6 { aload pop 6 -1 roll say 5 -1 roll say 4 -1 roll say 3 -1 roll say exch say say } def
+2 3 matrix scale show6
+4 5 matrix translate show6
+90 matrix rotate show6
+45 matrix rotate 0 get say
+[2 0 0 2 0 0] [1 0 0 1 3 4] matrix concatmatrix show6
+[2 0 0 4 1 1] matrix invertmatrix show6
+1 2 [2 0 0 2 1 1] transform say say
+1 2 [2 0 0 2 1 1] dtransform say say
+3 5 [2 0 0 2 1 1] itransform say say
+2 4 [2 0 0 2 1 1] idtransform say say
+gsave 2 2 scale 3 3 translate 90 rotate 1 1 transform pop pop grestore
+gsave [1 0 0 1 0 0] setmatrix 1 2 transform say say matrix currentmatrix 4 get say grestore
+gsave matrix defaultmatrix length say grestore
+
+(paths, and questions about them) title
+newpath { currentpoint } stopped say clear
+newpath 1 2 moveto currentpoint say say
+3 4 lineto currentpoint say say
+5 6 rmoveto currentpoint say say
+1 1 rlineto currentpoint say say
+newpath 0 0 moveto 1 1 2 2 3 3 curveto currentpoint say say 1 1 2 2 3 3 rcurveto currentpoint say say
+newpath 10 10 moveto 20 20 lineto closepath currentpoint say say
+newpath 0 0 10 20 rectfill { currentpoint } stopped say clear
+newpath 0 0 moveto 10 0 lineto 10 5 lineto closepath pathbbox say say say say
+newpath 5 5 moveto pathbbox say say say say
+newpath 10 10 moveto 20 10 lineto 15 15 lineto closepath
+{ (m) say say say } { (l) say say say } { (c) say say say say say say say } { (h) say } pathforall
+newpath 10 0 moveto 0 0 10 0 90 arc { pop pop (m) say } { pop pop (l) say } { pop pop pop pop pop pop (c) say } { (h) say } pathforall
+newpath 0 0 10 0 360 arc pathbbox round say round say round say round say
+newpath 0 0 moveto 10 0 10 10 5 arct currentpoint round say round say
+newpath 0 0 moveto 10 0 10 10 5 arcto round say round say round say round say currentpoint round say round say
+newpath 0 0 moveto 10 10 lineto reversepath currentpoint say say
+newpath 0 0 moveto 10 0 lineto 10 10 lineto closepath reversepath { (m) say } { (l) say } { (c) say } { (h) say } pathforall clear
+newpath 0 0 moveto 3 3 6 6 9 0 curveto flattenpath { pop pop } { pop pop } { (curve) say } { } pathforall
+newpath 0 0 moveto 10 0 lineto 10 setlinewidth strokepath pathbbox round say round say round say round say 1 setlinewidth
+newpath 0 0 100 100 rectfill
+newpath 0 0 moveto 10 0 lineto 10 10 lineto 0 10 lineto closepath 5 5 infill say 15 15 infill say 5 5 ineofill say
+newpath 0 0 moveto 10 0 lineto 2 setlinewidth 5 0 instroke say 5 5 instroke say 1 setlinewidth
+newpath 5 5 { 0 0 10 10 setbbox 0 0 moveto 10 0 lineto 10 10 lineto 0 10 lineto closepath } inufill say
+newpath clear
+gsave newpath 0 0 10 10 rectclip clippath pathbbox say say say say grestore
+gsave initclip clippath pathbbox pop pop pop pop grestore
+newpath 0 0 moveto 10 0 lineto true upath length 0 gt say
+newpath
+
+(graphics settings) title
+gsave
+currentlinewidth say 2 setlinewidth currentlinewidth say -3 setlinewidth currentlinewidth say
+currentlinecap say 1 setlinecap currentlinecap say
+currentlinejoin say 2 setlinejoin currentlinejoin say
+currentmiterlimit say 3 setmiterlimit currentmiterlimit say
+currentdash say say [1 2] 3 setdash currentdash say length say
+{ 5 setlinecap } stopped say clear $error /errorname get say
+{ 0.5 setmiterlimit } stopped say clear $error /errorname get say
+{ [-1] 0 setdash } stopped say clear $error /errorname get say
+{ [0 0] 0 setdash } stopped say clear $error /errorname get say
+true setstrokeadjust currentstrokeadjust say
+currentoverprint say true setoverprint currentoverprint say
+grestore
+gsave
+0.5 setgray currentgray say currentrgbcolor say say say currentcmykcolor say say say say currenthsbcolor say say say
+1 0 0 setrgbcolor currentrgbcolor say say say currentgray say currentcmykcolor say say say say currenthsbcolor say say say
+0 1 0 0 setcmykcolor currentcmykcolor say say say say currentrgbcolor say say say currentgray say
+0.5 1 1 sethsbcolor currentrgbcolor say say say currenthsbcolor say say say
+/DeviceRGB setcolorspace currentcolor say say say currentcolorspace 0 get say
+/DeviceCMYK setcolorspace currentcolor say say say say
+/DeviceGray setcolorspace currentcolor say
+[/Indexed /DeviceRGB 1 <000000FFFFFF>] setcolorspace currentcolor say currentcolorspace length say currentcolorspace 0 get say 1 setcolor currentrgbcolor say say say
+[/Separation /Spot /DeviceCMYK { dup 0 exch 0 }] setcolorspace currentcolor say 0.5 setcolor currentcolor say
+grestore
+save /sx exch def gsave 3 setlinewidth gstate /gg1 exch def 4 setlinewidth gg1 setgstate currentlinewidth say gg1 type say grestore sx restore
+
+(fonts, as dictionaries) title
+/Helvetica findfont dup /FontName get say dup /FontType get say dup /FontMatrix get 0 get say dup /Encoding get length say /FID known say
+/Helvetica findfont 12 scalefont /FontMatrix get 0 get say
+/Helvetica findfont [2 0 0 3 0 0] makefont /FontMatrix get 3 get say
+/Helvetica findfont dup /Encoding get 65 get say pop
+StandardEncoding 65 get say ISOLatin1Encoding 65 get say StandardEncoding 32 get say StandardEncoding 0 get say ISOLatin1Encoding 45 get say ISOLatin1Encoding 233 get say StandardEncoding length say ISOLatin1Encoding length say
+/Times-Roman 10 selectfont currentfont /FontName get say currentfont /FontMatrix get 0 get say
+(A) stringwidth say say1 (AB) stringwidth pop say1
+/Helvetica 10 selectfont (Hello) stringwidth say say1
+/Courier 10 selectfont (Hello) stringwidth say say1
+gsave 2 2 scale /Helvetica 10 selectfont (W) stringwidth say say1 grestore
+/Symbol 10 selectfont (a) stringwidth pop say1
+/ZapfDingbats 10 selectfont (a) stringwidth pop say1
+/Helvetica 10 selectfont 100 100 moveto (AB) show currentpoint say1 say1
+100 100 moveto 1 2 (AB) ashow currentpoint say1 say1
+100 100 moveto 1 2 65 (ABA) widthshow currentpoint say1 say1
+100 100 moveto 1 2 65 3 4 (ABA) awidthshow currentpoint say1 say1
+100 100 moveto (AB) [10 20] xshow currentpoint say say
+100 100 moveto (AB) [10 20] yshow currentpoint say say
+100 100 moveto (AB) [10 20 30 40] xyshow currentpoint say say
+100 100 moveto { say say (kern) say } (ABC) kshow currentpoint say1 say1
+100 100 moveto (AB) { pop pop say } exch cshow currentpoint say say
+{ (x) show } stopped say clear
+/Helvetica 10 selectfont newpath { (x) show } stopped say clear $error /errorname get say
+/Helvetica findfont dup length dict copy dup /Encoding ISOLatin1Encoding put /H2 exch definefont pop FontDirectory /H2 known say /H2 findfont /FID known say
+/H2 findfont /Encoding get 233 get say
+/Fnew 10 dict def Fnew begin /FontType 3 def /FontMatrix [0.01 0 0 0.01 0 0] def /FontBBox [0 0 100 100] def /Encoding 256 array def 0 1 255 { Encoding exch /.notdef put } for Encoding 65 /A put
+/BuildChar { pop pop 75 0 setcharwidth 0 0 50 50 rectfill } def end
+/MyT3 Fnew definefont pop /MyT3 20 selectfont (AAA) stringwidth say1 say1
+100 100 moveto (A) show currentpoint say1 say1
+{ /Bad 3 dict definefont } stopped say clear $error /errorname get say
+
+(resources) title
+/Font /Category findresource type say
+/Helvetica /Font findresource /FontType get say
+/Nothing /Font resourcestatus say /Helvetica /Font resourcestatus { pop pop true } { false } ifelse say
+/Mine 1 dict /ProcSet defineresource type say /Mine /ProcSet findresource type say /Mine /ProcSet resourcestatus { pop pop true } { false } ifelse say /Mine /ProcSet undefineresource /Mine /ProcSet resourcestatus say
+{ /Nothing /ProcSet findresource } stopped say clear $error /errorname get say
+/StandardEncoding /Encoding findresource 65 get say
+/Identity-H /CMap resourcestatus { pop pop true } { false } ifelse say
+
+(binary encodings) title
+<8400000100> cvx exec ==
+<8500010000> cvx exec ==
+<86fffe> cvx exec ==
+<87feff> cvx exec ==
+<8880> cvx exec ==
+<890800000180> cvx exec ==
+<898880010000> cvx exec ==
+<89200100> cvx exec ==
+<89210003> cvx exec ==
+<8a3fc00000> cvx exec ==
+<8b0000c03f> cvx exec ==
+<8c3fc00000> cvx exec ==
+<8d01> cvx exec ==
+<8d00> cvx exec ==
+<8e03616263> cvx exec ==
+<8f00026869> cvx exec ==
+<9002006869> cvx exec ==
+<9101> cvx exec ==
+<91c6> cvx exec ==
+<950000030000000100000002fffffffd> cvx exec ==
+<952000020005ffff> cvx exec ==
+<953000013fc00000> cvx exec ==
+<95b001000000c03f> cvx exec ==
+<9508000100000180> cvx exec ==
+<95220001000a> cvx exec ==
+7 <9238> cvx exec count say clear
+<8003001c010000000000000101000000000000028300ffff00000001> cvx exec say
+<81031c00010000000100000001000000020000008300ffff01000000> cvx exec say
+<8000000300000020010000000000000101000000000000028300ffff00000001> cvx exec say
+<8203001c010000000000000101000000000000028300ffff00000001> cvx exec say
+<8003001c010000000000000101000000000000028300ffff00000001> token pop exch pop dup xcheck say dup length say ==
+<800200870900000a00000010830000020000007801000000fffffffb02000000402000000200000800000180030000030000007a830000030000007d04000000000000010000000000000000050000030000008009000003000000600300ffff000000c70100000000000007090000000000000005000000000000833d3d61626378797a612062> cvx exec
+<8102870009000a0010000000830002007800000001000000fbffffff02000000000020400200080080010000030003007a000000830003007d00000004000000010000000000000000000000050003008000000009000300600000000300ffffc70000000100000007000000090000000000000005000000830000003d3d61626378797a612062> cvx exec
+<800a0080090000010000005001000000000000008300000300000058830000040000005b830000020000005f0a0000000000000001000000000000048300000b00000061830000020000006c8300000b0000006e0600000300000079676574747970653d3d636f756e74746f6d61726b3d3d636c656172746f6d61726b616464> cvx exec
+{ <8001002006000014000000086e6f7468696e672d62792d746869732d6e616d65> cvx exec } stopped say clear $error /errorname get say
+<82020016020000003fc0000083000002000000103d3d> cvx exec
+<83021600020000000000c03f83000200100000003d3d> cvx exec
+<8001000f0500000300000008616263> token pop exch pop 0 get dup 0 66 put ==
+{ <8001000c0500000500000008> cvx exec } stopped say clear $error /errorname get say
+{ <8001000c0700000000000000> cvx exec } stopped say clear $error /errorname get say
+{ <8001000c0900000200000000> cvx exec } stopped say clear $error /errorname get say
+{ <8002000801000000> cvx exec } stopped say clear $error /errorname get say
+{ <8001000c0300ffff000001e1> cvx exec } stopped say clear $error /errorname get say
+{ <8001000c0300000000000005> cvx exec } stopped say clear $error /errorname get say
+{ <9305> cvx exec } stopped say clear $error /errorname get say
+{ <91e2> cvx exec } stopped say clear $error /errorname get say
+currentobjectformat say
+1 setobjectformat [1 [2 [3] (in)] (s) /n /x cvx 2.5 true null] 7 printobject line
+2 setobjectformat { 1 2 add } 0 printobject line -3 9 printobject line /sym 255 printobject line
+3 setobjectformat [0.5] 0 printobject line 4 setobjectformat [0.5] 0 printobject line 2 setobjectformat
+{ << /a 1 >> 0 printobject } stopped say clear $error /errorname get say
+{ 5 256 printobject } stopped say clear $error /errorname get say
+{ 5 -1 printobject } stopped say clear $error /errorname get say
+{ 0 setobjectformat 5 0 printobject } stopped say clear $error /errorname get say 2 setobjectformat
+{ 5 setobjectformat } stopped say clear $error /errorname get say
+(%stdout) (w) file [1 (two)] 0 writeobject line
+{ 1 3 /foo defineusername } stopped say clear $error /errorname get say
+
+(encoding filters) title
+/data (aaaaaaaabcdefgggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggghij  TOBEORNOTTOBEORTOBEORNOT#) def
+/pp { 40 string cvs print ( ) print } def
+/roundtrip {
+  /dn exch def /en exch def /buf 2000 string def
+  en /RunLengthEncode eq { buf 0 en filter } { buf en filter } ifelse /f exch def
+  f data writestring f closefile
+  en pp buf dn filter /g exch def
+  /back 1000 string def g back readstring pop data eq pp
+  en /ASCIIHexEncode eq en /ASCII85Encode eq or { buf 0 24 getinterval print } if (\n) print
+} def
+/ASCIIHexEncode /ASCIIHexDecode roundtrip
+/ASCII85Encode /ASCII85Decode roundtrip
+/RunLengthEncode /RunLengthDecode roundtrip
+/LZWEncode /LZWDecode roundtrip
+/FlateEncode /FlateDecode roundtrip
+{ (x) /NoSuchEncode filter } stopped pp clear $error /errorname get =
+
+(color rendering) title
+/ColorRendering /ProcSet findresource begin
+GetHalftoneName ==
+GetPageDeviceName ==
+/Perceptual GetSubstituteCRD ==
+end
+/RelativeColorimetric findcolorrendering == ==
+/CIDInit /ProcSet findresource begin
+12 dict begin begincmap /CMapName /Test-UM def /CMapType 1 def
+1 begincodespacerange <00> <ff> endcodespacerange
+1 beginusematrix [1 0 0 1 0 0] endusematrix
+1 begincidrange <00> <ff> 0 endcidrange
+endcmap CMapName currentdict /CMap defineresource pop end end
+/Test-UM /CMap findresource /CMapName get ==
+{ 5 findcolorrendering } stopped == $error /errorname get ==
+
+(the page device) title
+currentpagedevice type say currentpagedevice /PageSize get length say
+<< /PageSize [300 200] >> setpagedevice currentpagedevice /PageSize get 0 get say
+clippath pathbbox pop pop pop pop newpath
+languagelevel say
+statusdict type say
+
+(what is left) title
+count say countdictstack say
+showpage
+quit

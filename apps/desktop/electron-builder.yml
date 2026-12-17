@@ -1,0 +1,45 @@
+appId: dev.folio.desktop
+productName: Folio
+directories:
+  output: release/${version}
+  buildResources: build
+files:
+  # The app is fully bundled, so it needs nothing from node_modules at run time.
+  - dist/**/*
+  - package.json
+  - '!**/node_modules/**/*'
+asar: true
+extraResources:
+  # Supply a real file for Windows native window icons, outside the ASAR archive.
+  - from: build
+    to: icons
+    filter: [icon.ico, icon.png]
+  - from: ../../.folio-cache/THIRD-PARTY-NOTICES.txt
+    to: THIRD-PARTY-NOTICES.txt
+# Uses the Electron already installed, so packaging downloads no copy of its own.
+electronDist: ../../node_modules/electron/dist
+fileAssociations:
+  - ext: pdf
+    name: PDF Document
+    description: Portable Document Format
+    role: Editor
+win:
+  icon: build/icon.ico
+  target: [msi, nsis]
+  artifactName: Folio-${version}-${arch}.${ext}
+msi:
+  oneClick: false
+  perMachine: true
+nsis:
+  oneClick: false
+  perMachine: true
+  allowToChangeInstallationDirectory: true
+mac:
+  icon: build/icon.png
+  target: [dmg]
+  category: public.app-category.productivity
+  hardenedRuntime: true
+linux:
+  icon: build/icon.png
+  target: [AppImage, deb]
+  category: Office

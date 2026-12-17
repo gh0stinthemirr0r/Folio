@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The server fills in {{BASE}} with its own address when it serves this file, at /addin/manifest.xml. -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="TaskPaneApp">
+  <Id>7c0e3f52-6d0a-4f3b-9b57-2f6a4f1d9e10</Id>
+  <Version>0.1.0.0</Version>
+  <ProviderName>Folio</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Folio"/>
+  <Description DefaultValue="Saves this document to your Folio server as a PDF."/>
+  <IconUrl DefaultValue="{{BASE}}/addin/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="{{BASE}}/addin/icon-64.png"/>
+  <SupportUrl DefaultValue="{{BASE}}/"/>
+  <AppDomains>
+    <AppDomain>{{BASE}}</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Document"/>
+    <Host Name="Workbook"/>
+    <Host Name="Presentation"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="File" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="{{BASE}}/addin/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Document">
+        <DesktopFormFactor>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="Folio.Group">
+                <Label resid="Folio.Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Folio.Icon16"/>
+                  <bt:Image size="32" resid="Folio.Icon32"/>
+                  <bt:Image size="80" resid="Folio.Icon80"/>
+                </Icon>
+                <Control xsi:type="Button" id="Folio.Open">
+                  <Label resid="Folio.Open.Label"/>
+                  <Supertip>
+                    <Title resid="Folio.Open.Label"/>
+                    <Description resid="Folio.Open.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Folio.Icon16"/>
+                    <bt:Image size="32" resid="Folio.Icon32"/>
+                    <bt:Image size="80" resid="Folio.Icon80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="Folio.Pane"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+      <Host xsi:type="Workbook">
+        <DesktopFormFactor>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="Folio.Group">
+                <Label resid="Folio.Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Folio.Icon16"/>
+                  <bt:Image size="32" resid="Folio.Icon32"/>
+                  <bt:Image size="80" resid="Folio.Icon80"/>
+                </Icon>
+                <Control xsi:type="Button" id="Folio.Open">
+                  <Label resid="Folio.Open.Label"/>
+                  <Supertip>
+                    <Title resid="Folio.Open.Label"/>
+                    <Description resid="Folio.Open.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Folio.Icon16"/>
+                    <bt:Image size="32" resid="Folio.Icon32"/>
+                    <bt:Image size="80" resid="Folio.Icon80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="Folio.Pane"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+      <Host xsi:type="Presentation">
+        <DesktopFormFactor>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="Folio.Group">
+                <Label resid="Folio.Group.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Folio.Icon16"/>
+                  <bt:Image size="32" resid="Folio.Icon32"/>
+                  <bt:Image size="80" resid="Folio.Icon80"/>
+                </Icon>
+                <Control xsi:type="Button" id="Folio.Open">
+                  <Label resid="Folio.Open.Label"/>
+                  <Supertip>
+                    <Title resid="Folio.Open.Label"/>
+                    <Description resid="Folio.Open.Tip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Folio.Icon16"/>
+                    <bt:Image size="32" resid="Folio.Icon32"/>
+                    <bt:Image size="80" resid="Folio.Icon80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="Folio.Pane"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Folio.Icon16" DefaultValue="{{BASE}}/addin/icon-16.png"/>
+        <bt:Image id="Folio.Icon32" DefaultValue="{{BASE}}/addin/icon-32.png"/>
+        <bt:Image id="Folio.Icon80" DefaultValue="{{BASE}}/addin/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Folio.Pane" DefaultValue="{{BASE}}/addin/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Folio.Group.Label" DefaultValue="Folio"/>
+        <bt:String id="Folio.Open.Label" DefaultValue="Create PDF"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Folio.Open.Tip" DefaultValue="Saves this document to your Folio server as a PDF, ready to share or send for signature."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

@@ -1,0 +1,79 @@
+%!PS-Adobe-3.0
+%%Title: (A title from a comment)
+%%Creator: (A comment's creator)
+%%Pages: 3
+%%BoundingBox: 0 0 612 792
+%%EndComments
+%%BeginProlog
+/pdfmark where { pop } { userdict /pdfmark /cleartomark load put } ifelse
+/lab { /Helvetica 14 selectfont moveto show } def
+%%EndProlog
+%%BeginSetup
+[ /Title (A title from a mark) /Author (An author) /Subject (A subject) /Keywords (some, words) /ModDate (D:20200102030405Z) /MyKey (Something of my own) /DOCINFO pdfmark
+[ /PageMode /UseOutlines /PageLayout /TwoColumnLeft /Page 2 /View [/XYZ 0 700 1.5] /DOCVIEW pdfmark
+[ /CropBox [10 10 600 780] /PAGES pdfmark
+[ /Dest /start /Page 1 /View [/Fit] /DEST pdfmark
+%%EndSetup
+%%Page: 1 1
+(First page) 72 720 lab
+[ /Count 3 /Page 1 /View [/XYZ 0 792 1] /Title (A chapter, open) /OUT pdfmark
+[ /Page 1 /View [/Fit] /Title (Its first section) /OUT pdfmark
+[ /Count -1 /Page 2 /View [/FitH 500] /Title (Its second section, closed) /OUT pdfmark
+[ /Page 3 /View [/FitV 72] /Title (Under the second section) /OUT pdfmark
+[ /Page 2 /View [/FitB] /Title (Its third) /OUT pdfmark
+[ /Dest /middle /Title (By a name) /OUT pdfmark
+[ /Action << /Subtype /URI /URI (https://example.com/a) >> /Title (To a web page) /OUT pdfmark
+[ /Title (\376\377\000U\000n\000i\000c\000o\000d\000e \042\036) /Page 1 /OUT pdfmark
+[ /Rect [72 650 300 680] /Border [0 0 2] /Color [1 0 0] /Page 2 /View [/XYZ null null null] /Subtype /Link /ANN pdfmark
+[ /Rect [72 610 300 640] /Dest /middle /Subtype /Link /ANN pdfmark
+[ /Rect [72 570 300 600] /Dest /middle /LNK pdfmark
+[ /Rect [72 530 300 560] /Action << /Subtype /URI /URI (https://example.com/b) >> /Subtype /Link /ANN pdfmark
+[ /Rect [72 490 300 520] /Action /NextPage /Subtype /Link /ANN pdfmark
+[ /Rect [72 450 300 480] /Contents (A note) /Title (The one who wrote it) /Open true /Color [1 1 0] /Subtype /Text /ANN pdfmark
+[ /Rect [72 410 300 440] /Contents (Free text) /DA (/Helv 12 Tf 0 g) /Subtype /FreeText /ANN pdfmark
+[ /Rect [72 370 300 400] /Page 3 /View [/FitBH 400] /Action /GoTo /Subtype /Link /ANN pdfmark
+gsave 100 100 translate 2 2 scale
+[ /Rect [0 0 50 20] /Contents (Under a matrix) /Subtype /Text /ANN pdfmark
+[ /Dest /scaled /View [/XYZ 10 20 null] /DEST pdfmark
+grestore
+showpage
+%%Page: 2 2
+(Second page) 72 720 lab
+[ /Dest /middle /View [/XYZ 72 400 2] /DEST pdfmark
+[ /CropBox [50 50 500 700] /Rotate 90 /PAGE pdfmark
+[ /TrimBox [60 60 490 690] /BleedBox [55 55 495 695] /ArtBox [70 70 480 680] /PAGE pdfmark
+[ /Rect [72 650 300 680] /Dest /start /SrcPg 1 /Subtype /Link /ANN pdfmark
+showpage
+%%Page: 3 3
+(Third page) 72 720 lab
+[ /_objdef {mine} /type /dict /OBJ pdfmark
+[ {mine} << /Kind (Held in the file) /Number 5 >> /PUT pdfmark
+[ {Catalog} << /Mine {mine} /Lang (en-GB) >> /PUT pdfmark
+[ {ThisPage} << /Tabs /S /MyPageKey 7 >> /PUT pdfmark
+[ {Page1} << /OnTheFirst true >> /PUT pdfmark
+[ /_objdef {list} /type /array /OBJ pdfmark
+[ {list} 0 [1 2] /PUTINTERVAL pdfmark
+[ {list} 3 /APPEND pdfmark
+[ {Catalog} << /MyList {list} >> /PUT pdfmark
+[ /_objdef {data} /type /stream /OBJ pdfmark
+[ {data} (Some text in a stream) /PUT pdfmark
+[ {data} /CLOSE pdfmark
+[ {Catalog} << /MyData {data} >> /PUT pdfmark
+[ {DocInfo} << /FromPut (By way of DocInfo) >> /PUT pdfmark
+% Marks in the content.
+[ /Mine /BMC pdfmark 100 600 50 50 rectfill [ /EMC pdfmark
+[ /Mine << /Key (value) >> /BDC pdfmark 200 600 50 50 rectfill [ /EMC pdfmark
+% Marks that nobody knows.
+[ /Rect [100 100 200 200] /Title (An article) /Author (Its author) /ARTICLE pdfmark
+[ /Rect [300 100 400 200] /Title (An article) /ARTICLE pdfmark
+[ /Anything (at all) /NOSUCHMARK pdfmark
+% Things the program itself asks of the device.
+/setdistillerparams where { pop << /AutoRotatePages /None /SubsetFonts true >> setdistillerparams currentdistillerparams /AutoRotatePages get pop } if
+% A form, named, held and used.
+[ /_objdef {myform} /BBox [0 0 100 50] /BP pdfmark
+0 0 1 setrgbcolor 0 0 100 50 rectfill 1 setgray 10 10 80 30 rectfill
+[ /EP pdfmark
+gsave 100 400 translate [ {myform} /SP pdfmark grestore
+gsave 300 400 translate 0.5 0.5 scale 30 rotate [ {myform} /SP pdfmark grestore
+showpage
+%%EOF

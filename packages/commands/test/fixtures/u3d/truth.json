@@ -1,0 +1,74 @@
+{
+ "made by": "tools/u3d_samples.py: MeshLab (pymeshlab 2025.7) writing U3D through its reference library, and measuring the source mesh",
+ "turn": "(-x, z, y)",
+ "models": {
+  "tetra": {
+   "vertices": 4,
+   "faces": 4,
+   "min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max": [
+    3.0,
+    2.0,
+    1.0
+   ],
+   "area": 9.0,
+   "volume": 1.0,
+   "colors": false
+  },
+  "fan": {
+   "vertices": 6,
+   "faces": 4,
+   "min": [
+    -2.0,
+    0.0,
+    0.0
+   ],
+   "max": [
+    2.0,
+    2.0,
+    0.0
+   ],
+   "area": 8.0,
+   "volume": null,
+   "colors": false
+  },
+  "sphere5": {
+   "vertices": 10242,
+   "faces": 20480,
+   "min": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "max": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "area": 12.562613487243652,
+   "volume": 4.186524949278787,
+   "colors": false
+  },
+  "color_sphere2": {
+   "vertices": 162,
+   "faces": 320,
+   "min": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "max": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "area": 12.329848289489746,
+   "volume": 4.047044679978857,
+   "colors": true
+  }
+ }
+}

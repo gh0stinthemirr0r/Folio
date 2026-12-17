@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Folio",
+  "version": "0.1.0",
+  "description": "Saves web pages as PDF, and sends pages and PDFs to your Folio server.",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "Folio" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "options_page": "options.html",
+  "permissions": ["activeTab", "contextMenus", "debugger", "downloads", "storage", "tabs"],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'none'" }
+}

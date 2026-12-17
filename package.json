@@ -1,0 +1,27 @@
+{
+  "name": "folio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Folio — an open, enterprise-grade PDF platform: view, edit, sign, secure, convert, automate.",
+  "license": "UNLICENSED",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run build -w @folio/core && npm run build -w @folio/cli && npm run build -w @folio/server && npm run build -w @folio/desktop",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p apps/desktop/tsconfig.json",
+    "test": "vitest run",
+    "test:corpus": "vitest run --config vitest.corpus.config.ts",
+    "coverage:matrix": "node scripts/coverage-matrix.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0",
+    "vitest": "5.1.2"
+  }
+}

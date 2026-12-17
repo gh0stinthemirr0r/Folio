@@ -1,0 +1,25 @@
+{
+  "name": "@folio/core",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --format=esm --platform=neutral --target=es2022 --outfile=dist/index.js --sourcemap --main-fields=module,main --conditions=import --external:node:*"
+  },
+  "dependencies": {
+    "@noble/ciphers": "^1.2.1",
+    "@noble/curves": "^1.8.1",
+    "@noble/hashes": "^1.7.1",
+    "@pdf-lib/standard-fonts": "^1.0.0",
+    "bwip-js": "^4.11.4",
+    "fflate": "^0.8.2",
+    "jpeg-js": "^0.4.4"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@folio/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": { "folio": "dist/folio.mjs" },
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@cornerstonejs/codec-openjpeg": "^1.3.0",
+    "@folio/commands": "*",
+    "@folio/core": "*",
+    "@folio/ocr": "*",
+    "@folio/render": "*",
+    "@folio/script": "*",
+    "@folio/spell": "*"
+  }
+}

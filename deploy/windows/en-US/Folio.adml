@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<policyDefinitionResources xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" revision="1.0" schemaVersion="1.0" xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+  <displayName>Folio</displayName>
+  <description>Settings for the Folio desktop application.</description>
+  <resources>
+    <stringTable>
+      <string id="Folio">Folio</string>
+      <string id="SUPPORTED_Folio">Folio 0.1 and later</string>
+      <string id="DisableScripting">Turn off form scripts</string>
+      <string id="DisableScripting_Help">When enabled, scripts in forms do not run in the viewer. Calculations and field checks do not happen until a document is processed with scripting available.</string>
+      <string id="DisableExternalLinks">Do not open links from documents</string>
+      <string id="DisableExternalLinks_Help">When enabled, links inside documents do not open a web browser or a mail program.</string>
+      <string id="DisableRecent">Do not keep a list of recent files</string>
+      <string id="DisableRecent_Help">When enabled, Folio does not record which files were opened.</string>
+      <string id="DisabledCommands">Remove commands</string>
+      <string id="DisabledCommands_Help">Commands to remove from the application, separated by semicolons, for example sanitize.remove;protect.decrypt. The full list comes from: folio commands.</string>
+      <string id="DisableWebCapture">Do not capture web pages</string>
+      <string id="DisableWebCapture_Help">When enabled, Folio cannot turn web pages into PDF, so it opens no web pages of its own.</string>
+      <string id="DisableUpdates">Do not look for or install updates</string>
+      <string id="DisableUpdates_Help">For deployments that manage updates themselves.</string>
+      <string id="DisableLanguageDownloads">Do not get languages over the network</string>
+      <string id="DisableLanguageDownloads_Help">When enabled, recognition languages and spelling dictionaries can only be added from files.</string>
+      <string id="DisableMediaStreams">Do not play clips from the network</string>
+      <string id="DisableMediaStreams_Help">When enabled, video and sound that a document says to fetch from a web address do not play. Clips held in the file still do.</string>
+      <string id="LanguageSources">Where languages come from</string>
+      <string id="LanguageSources_Help">An in-house copy of recognition language data, with {lang} for the language's code, and an in-house folder of Chromium .bdic dictionaries for spelling as you type.</string>
+      <string id="PluginFolder">Folder of plug-ins</string>
+      <string id="PluginFolder_Help">Plug-ins in this folder load for everyone on this machine, in the engine's sandboxed thread. Unset, none load.</string>
+      <string id="UpdateUrl">Where to look for updates</string>
+      <string id="UpdateUrl_Help">The address of a signed file made with tools/sign-update.mjs, and the key it must be signed with. Without both, the app does not look for updates.</string>
+      <string id="DisableConnectors">Turn off cloud storage</string>
+      <string id="DisableConnectors_Help">Removes opening from and saving to cloud storage.</string>
+      <string id="LockConnectors">Allow only the cloud storage set up by an administrator</string>
+      <string id="LockConnectors_Help">People cannot add places of their own. List the allowed places under "connectors" in the machine-wide policy.json.</string>
+      <string id="DisableServer">Do not connect to a Folio server</string>
+      <string id="DisableServer_Help">When enabled, Folio cannot sign in to a server, so documents cannot be shared, reviewed together or sent for signature from this app.</string>
+      <string id="ServerUrl">Use only this Folio server</string>
+      <string id="ServerUrl_Help">The address of the one server this app may connect to, such as https://folio.example.com. People are not asked to confirm it, and cannot connect to any other.</string>
+      <string id="TrustedCertificates">Certificates to trust</string>
+      <string id="TrustedCertificates_Help">Certificates, in base64, that signatures can chain to for every user of this machine, separated by semicolons.</string>
+      <string id="NetworkAllowlist">Hosts allowed for signature checks</string>
+      <string id="NetworkAllowlist_Help">Host names Folio may contact for certificate revocation data and time stamps, separated by semicolons. When this is empty, none are contacted.</string>
+    </stringTable>
+    <presentationTable>
+      <presentation id="LanguageSources">
+        <textBox refId="OcrLanguageUrlValue"><label>Recognition language data</label></textBox>
+        <textBox refId="DictionaryUrlValue"><label>Dictionaries</label></textBox>
+      </presentation>
+      <presentation id="PluginFolder"><textBox refId="PluginFolderValue"><label>Folder</label></textBox></presentation>
+      <presentation id="UpdateUrl">
+        <textBox refId="UpdateUrlValue"><label>Address</label></textBox>
+        <textBox refId="UpdateKeyValue"><label>Public key, base64</label></textBox>
+      </presentation>
+      <presentation id="DisabledCommands"><textBox refId="DisabledCommandsList"><label>Commands:</label></textBox></presentation>
+      <presentation id="ServerUrl"><textBox refId="ServerUrlValue"><label>Address:</label></textBox></presentation>
+      <presentation id="TrustedCertificates"><textBox refId="TrustedCertificatesList"><label>Certificates:</label></textBox></presentation>
+      <presentation id="NetworkAllowlist"><textBox refId="NetworkAllowlistList"><label>Hosts:</label></textBox></presentation>
+    </presentationTable>
+  </resources>
+</policyDefinitionResources>

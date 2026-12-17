@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "exactOptionalPropertyTypes": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": false,
+    "forceConsistentCasingInFileNames": true,
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@folio/core": ["packages/core/src/index.ts"],
+      "@folio/core/*": ["packages/core/src/*"],
+      "@folio/render": ["packages/render/src/index.ts"],
+      "@folio/commands": ["packages/commands/src/index.ts"],
+      "@folio/script": ["packages/script/src/index.ts"],
+      "@folio/spell": ["packages/spell/src/index.ts"],
+      "@folio/ocr": ["packages/ocr/src/index.ts"],
+      "@folio/ocr/node": ["packages/ocr/src/node.ts"]
+    }
+  }
+}

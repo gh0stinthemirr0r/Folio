@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="600" viewBox="0 0 600 600">
+  <style>
+    .label { font: 16px sans-serif; fill: #333 }
+    rect.tile { fill: #e0f0ff; stroke: #3070b0 }
+    #special { stroke-dasharray: 8 4 }
+  </style>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2060c0"/><stop offset="1" stop-color="#c0e0ff"/></linearGradient>
+    <linearGradient id="fade" href="#sky" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="180" y2="0" gradientTransform="rotate(15)"/>
+    <radialGradient id="sun" cx="0.3" cy="0.3" r="0.7" fx="0.3" fy="0.3"><stop offset="0" stop-color="#fff0a0"/><stop offset="0.6" stop-color="#ffa030"/><stop offset="1" stop-color="#c04000"/></radialGradient>
+    <linearGradient id="ghost"><stop offset="0" stop-color="#208040" stop-opacity="1"/><stop offset="1" stop-color="#208040" stop-opacity="0"/></linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="20" height="20" fill="#ffe0e0"/><circle cx="10" cy="10" r="5" fill="#c02040"/></pattern>
+    <pattern id="stripes" width="0.25" height="0.25" patternContentUnits="objectBoundingBox"><rect width="0.125" height="0.25" fill="#4040c0"/></pattern>
+    <clipPath id="star"><polygon points="100,10 40,198 190,78 10,78 160,198"/></clipPath>
+    <clipPath id="unit" clipPathUnits="objectBoundingBox"><circle cx="0.5" cy="0.5" r="0.5"/></clipPath>
+    <mask id="fadeout"><rect width="600" height="600" fill="url(#maskgrad)"/></mask>
+    <linearGradient id="maskgrad" gradientUnits="userSpaceOnUse" x1="400" y1="0" x2="580" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c00000"/></marker>
+    <marker id="dot" markerWidth="8" markerHeight="8" refX="4" refY="4" markerUnits="userSpaceOnUse"><circle cx="4" cy="4" r="4" fill="#006000"/></marker>
+    <symbol id="badge" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#ffd040" stroke="#805000" stroke-width="2"/><rect x="12" y="12" width="16" height="16" fill="#805000"/></symbol>
+    <g id="pair"><rect class="tile" width="30" height="30"/><rect class="tile" x="40" width="30" height="30"/></g>
+    <filter id="shadow"><feDropShadow dx="6" dy="6" stdDeviation="4" flood-color="#000" flood-opacity="0.5"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <rect x="10" y="10" width="180" height="120" fill="url(#sky)"/>
+  <rect x="210" y="10" width="180" height="120" fill="url(#fade)"/>
+  <circle cx="490" cy="70" r="60" fill="url(#sun)"/>
+  <rect x="10" y="150" width="180" height="60" fill="url(#ghost)"/>
+  <rect x="210" y="150" width="180" height="120" fill="url(#dots)" stroke="#000"/>
+  <rect x="410" y="150" width="160" height="120" fill="url(#stripes)" stroke="#000"/>
+  <g transform="translate(0,220) scale(0.8)"><rect width="200" height="200" fill="#30a060" clip-path="url(#star)"/></g>
+  <rect x="210" y="290" width="120" height="80" fill="#a03080" clip-path="url(#unit)"/>
+  <rect x="400" y="290" width="180" height="80" fill="#2080a0" mask="url(#fadeout)"/>
+  <path d="M220 400 C260 360 300 440 340 400 S400 360 440 400" fill="none" stroke="#000" stroke-width="2" marker-start="url(#dot)" marker-end="url(#arrow)"/>
+  <polyline points="460,380 500,420 540,380 580,420" fill="none" stroke="#333" stroke-width="2" marker-mid="url(#arrow)"/>
+  <use href="#badge" x="20" y="440" width="60" height="60"/>
+  <use xlink:href="#badge" x="90" y="440" width="30" height="60"/>
+  <use href="#pair" x="140" y="450"/>
+  <rect id="special" x="230" y="440" width="100" height="60" fill="none" stroke="#000" stroke-width="2"/>
+  <rect x="350" y="440" width="80" height="60" fill="#f06030" filter="url(#shadow)"/>
+  <circle cx="500" cy="470" r="30" fill="#3060f0" filter="url(#soft)"/>
+  <text x="20" y="540" class="label">Labels come from a style sheet</text>
+  <svg x="350" y="520" width="200" height="70" viewBox="0 0 100 35" preserveAspectRatio="xMinYMid meet"><rect width="100" height="35" fill="#ddd"/><circle cx="17" cy="17" r="15" fill="#0a0"/></svg>
+</svg>

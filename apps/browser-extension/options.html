@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Folio options</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="options">
+<h1>Folio</h1>
+<p class="muted">Saving pages as PDF needs nothing here. To send them to a Folio server, sign in to it.</p>
+<form id="form">
+  <label>Server address <input id="server" autocomplete="url" placeholder="https://folio.example.com" required></label>
+  <label>Email <input id="email" type="email" autocomplete="username" required></label>
+  <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+  <button class="primary" type="submit">Sign in</button>
+</form>
+<p id="state" role="status"></p>
+<button id="out" hidden>Sign out</button>
+<script type="module" src="options.js"></script>
+</body>
+</html>

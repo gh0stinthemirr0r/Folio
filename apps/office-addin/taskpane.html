@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio</title>
+<link rel="stylesheet" href="taskpane.css">
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body>
+<h1>Folio</h1>
+<form id="signin" hidden>
+  <p class="muted">Sign in to this Folio server to save documents to it.</p>
+  <label>Email <input id="email" type="email" autocomplete="username" required></label>
+  <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+  <button class="primary" type="submit">Sign in</button>
+</form>
+<section id="main" hidden>
+  <p id="who" class="muted"></p>
+  <label>File name <input id="name"></label>
+  <button id="create" class="primary">Create PDF in Folio</button>
+  <p class="muted">Word and PowerPoint make the PDF themselves, so it looks as it does here. Where Office cannot, the Folio server makes it.</p>
+  <button id="signout">Sign out</button>
+</section>
+<p id="status" role="status"></p>
+<a id="open" href="#" hidden>Open it in Folio</a>
+<script type="module" src="taskpane.js"></script>
+</body>
+</html>

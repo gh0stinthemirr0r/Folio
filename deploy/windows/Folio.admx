@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<policyDefinitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" revision="1.0" schemaVersion="1.0" xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+  <policyNamespaces>
+    <target prefix="folio" namespace="Folio.Policies" />
+    <using prefix="windows" namespace="Microsoft.Policies.Windows" />
+  </policyNamespaces>
+  <resources minRequiredRevision="1.0" />
+  <supportedOn>
+    <definitions>
+      <definition name="SUPPORTED_Folio" displayName="$(string.SUPPORTED_Folio)" />
+    </definitions>
+  </supportedOn>
+  <categories>
+    <category name="Folio" displayName="$(string.Folio)" />
+  </categories>
+  <policies>
+    <policy name="DisableScripting" class="Machine" displayName="$(string.DisableScripting)" explainText="$(string.DisableScripting_Help)" key="SOFTWARE\Policies\Folio" valueName="disableScripting">
+      <parentCategory ref="Folio" />
+      <supportedOn ref="SUPPORTED_Folio" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+    <policy name="DisableExternalLinks" class="Machine" displayName="$(string.DisableExternalLinks)" explainText="$(string.DisableExternalLinks_Help)" key="SOFTWARE\Policies\Folio" valueName="disableExternalLinks">
+      <parentCategory ref="Folio" />
+      <supportedOn ref="SUPPORTED_Folio" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+    <policy name="DisableRecent" class="Machine" displayName="$(string.DisableRecent)" explainText="$(string.DisableRecent_Help)" key="SOFTWARE\Policies\Folio" valueName="disableRecent">
+      <parentCategory ref="Folio" />
+      <supportedOn ref="SUPPORTED_Folio" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+    <policy name="DisabledCommands" class="Machine" displayName="$(string.DisabledCommands)" explainText="$(string.DisabledCommands_Help)" presentation="$(presentation.DisabledCommands)" key="SOFTWARE\Policies\Folio">
+      <parentCategory ref="Folio" />
+      <supportedOn ref="SUPPORTED_Folio" />
+      <elements>
+        <text id="DisabledCommandsList" valueName="disabledCommands" />
+      </elements>
+    </policy>
+    <policy name="DisableWebCapture" class="Machine" displayName="$(string.DisableWebCapture)" explainText="$(string.DisableWebCapture_Help)" key="SOFTWARE\Policies\Folio" valueName="disableWebCapture">
+      <parentCategory ref="Folio" />
+      <supportedOn ref="SUPPORTED_Folio" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+    <policy name="DisableUpdates" class="Machine" displayName="$(string.DisableUpdates)" explainText="$(string.DisableUpdates_Help)" key="SOFTWARE\Policies\Folio" valueName="disableUpdates">
+      <parentCategory ref="Folio" />
+      <supportedOn ref="SUPPORTED_Folio" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+    <policy name="DisableLanguageDownloads" class="Machine" displayName="$(string.DisableLanguageDownloads)" explainText="$(string.DisableLanguageDownloads_Help)" key="SOFTWARE\Policies\Folio" valueName="disableLanguageDownloads">
+      <parentCategory ref="Folio" />
+      <supportedOn ref="SUPPORTED_Folio" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+    <policy name="DisableMediaStreams" class="Machine" displayName="$(string.DisableMediaStreams)" explainText="$(string.DisableMediaStreams_Help)" key="SOFTWARE\Policies\Folio" valueName="disableMediaStreams">
+      <parentCategory ref="Folio" />
+      <supportedOn ref="SUPPORTED_Folio" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+    <policy name="LanguageSources" class="Machine" displayName="$(string.LanguageSources)" explainText="$(string.LanguageSources_Help)" presentation="$(presentation.LanguageSources)" key="SOFTWARE\Policies\Folio">
+      <parentCategory ref="Folio" />
+      <supportedOn ref="SUPPORTED_Folio" />
+      <elements>
+        <text id="OcrLanguageUrlValue" valueName="ocrLanguageUrl" />
+        <text id="DictionaryUrlValue" valueName="dictionaryUrl" />
+      </elements>
+    </policy>
+    <policy name="PluginFolder" class="Machine" displayName="$(string.PluginFolder)" explainText="$(string.PluginFolder_Help)" presentation="$(presentation.PluginFolder)" key="SOFTWARE\Policies\Folio">
+      <parentCategory ref="Folio" />
+      <supportedOn ref="SUPPORTED_Folio" />
+      <elements>
+        <text id="PluginFolderValue" valueName="pluginFolder" />
+      </elements>
+    </policy>
+    <policy name="UpdateUrl" class="Machine" displayName="$(string.UpdateUrl)" explainText="$(string.UpdateUrl_Help)" presentation="$(presentation.UpdateUrl)" key="SOFTWARE\Policies\Folio">
+      <parentCategory ref="Folio" />
+      <supportedOn ref="SUPPORTED_Folio" />
+      <elements>
+        <text id="UpdateUrlValue" valueName="updateUrl" />
+        <text id="UpdateKeyValue" valueName="updatePublicKey" />
+      </elements>
+    </policy>
+    <policy name="DisableConnectors" class="Machine" displayName="$(string.DisableConnectors)" explainText="$(string.DisableConnectors_Help)" key="SOFTWARE\Policies\Folio" valueName="disableConnectors">
+      <parentCategory ref="Folio" />
+      <supportedOn ref="SUPPORTED_Folio" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+    <policy name="LockConnectors" class="Machine" displayName="$(string.LockConnectors)" explainText="$(string.LockConnectors_Help)" key="SOFTWARE\Policies\Folio" valueName="lockConnectors">
+      <parentCategory ref="Folio" />
+      <supportedOn ref="SUPPORTED_Folio" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+    <policy name="DisableServer" class="Machine" displayName="$(string.DisableServer)" explainText="$(string.DisableServer_Help)" key="SOFTWARE\Policies\Folio" valueName="disableServer">
+      <parentCategory ref="Folio" />
+      <supportedOn ref="SUPPORTED_Folio" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+    <policy name="ServerUrl" class="Machine" displayName="$(string.ServerUrl)" explainText="$(string.ServerUrl_Help)" presentation="$(presentation.ServerUrl)" key="SOFTWARE\Policies\Folio">
+      <parentCategory ref="Folio" />
+      <supportedOn ref="SUPPORTED_Folio" />
+      <elements>
+        <text id="ServerUrlValue" valueName="serverUrl" />
+      </elements>
+    </policy>
+    <policy name="TrustedCertificates" class="Machine" displayName="$(string.TrustedCertificates)" explainText="$(string.TrustedCertificates_Help)" presentation="$(presentation.TrustedCertificates)" key="SOFTWARE\Policies\Folio">
+      <parentCategory ref="Folio" />
+      <supportedOn ref="SUPPORTED_Folio" />
+      <elements>
+        <text id="TrustedCertificatesList" valueName="trustedCertificates" maxLength="32767" />
+      </elements>
+    </policy>
+    <policy name="NetworkAllowlist" class="Machine" displayName="$(string.NetworkAllowlist)" explainText="$(string.NetworkAllowlist_Help)" presentation="$(presentation.NetworkAllowlist)" key="SOFTWARE\Policies\Folio">
+      <parentCategory ref="Folio" />
+      <supportedOn ref="SUPPORTED_Folio" />
+      <elements>
+        <text id="NetworkAllowlistList" valueName="networkAllowlist" />
+      </elements>
+    </policy>
+  </policies>
+</policyDefinitions>

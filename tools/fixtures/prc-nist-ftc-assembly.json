@@ -1,0 +1,64 @@
+{
+  "about": "SolidWorks' 3D PDF of NIST's container assembly (its test cases FTC 7, 8, 9 and 10), posted to the SolidWorks forum in 2017. It is not Folio's to ship: get it from the archive below. What it should hold comes from the PDF itself: the bill of materials, which is in the form fields of its first page (read with pikepdf), the views it lists (read with pikepdf), and the pictures SolidWorks drew of its views (drawn with Ghostscript). The configurations' and views' names are as the file gives them.",
+  "source": {
+    "url": "https://web.archive.org/web/20170627174950id_/https://forum.solidworks.com/servlet/JiveServlet/download/726193-172561/nist_ftc_assembly_7-8-9-10.PDF",
+    "bytes": 10366230,
+    "sha256": "9a6a91ff4839f91d550ae4d92fd268c8c9f23628da446f37ea5f67f4841c6a73"
+  },
+  "models": 3,
+  "configurations": ["Internal components", "Full Size (A)", "Short (B)"],
+  "default": "Internal components",
+  "views": ["General", "IsometricA", "Isometric B", "Configuration A", "Configuration B", "Internal components", "Expl w/fasteners", "Expl w/out fasteners"],
+  "defaultView": "General",
+  "instanceDepth": 2,
+  "bom": {
+    "configuration": "Full Size (A)",
+    "why": "The bill of materials is for configuration A, which the second page names, and which the view the PDF opens with (General) shows.",
+    "items": [
+      { "bom": "nist_ftc_07_asme1", "prc": "nist_ftc_07_asme1", "qty": 1 },
+      { "bom": "nist_ftc_09_asme1", "prc": "nist_ftc_09_asme1", "qty": 1 },
+      { "bom": "nist_ftc_10_asme1", "prc": "nist_ftc_10_asme1", "qty": 1 },
+      { "bom": "nist_ftc_08_asme1", "prc": "nist_ftc_08_asme1", "qty": 1 },
+      { "bom": "CR-BHMS", "prc": "binding head screw", "qty": 4 },
+      { "bom": "CR-FHM1", "prc": "flat head 100 screw", "qty": 4 },
+      { "bom": "HX-SHCS", "prc": "socket head cap screw", "qty": 4 },
+      { "bom": "Narrow FW", "prc": "flat washer type a narrow", "qty": 4 }
+    ]
+  },
+  "looks": [
+    { "prc": "nist_ftc_07_asme1", "color": "teal", "why": "the box, teal in SolidWorks' pictures" },
+    { "prc": "nist_ftc_09_asme1", "color": "green", "why": "the board, green in SolidWorks' pictures" },
+    { "prc": "nist_ftc_08_asme1", "color": "none", "why": "the cover, gray in SolidWorks' pictures: it has no color of its own, and is drawn in the view's" },
+    { "prc": "socket head cap screw", "color": "gray", "why": "the screws, gray in SolidWorks' pictures" }
+  ],
+  "hidden": {
+    "view": "Internal components",
+    "why": "SolidWorks' picture of this view shows the board, its bracket and the screws that hold them, and none of the enclosure: no box, cover, cover screws or washers.",
+    "parts": ["nist_ftc_07_asme1", "nist_ftc_08_asme1", "socket head cap screw", "flat washer type a narrow"],
+    "shown": 10
+  },
+  "chosen": {
+    "why": "Chosen while the view the PDF opens with applies, as Folio's 3D view and its commands choose a configuration, each is drawn with the parts its own view shows: SolidWorks hides the box, cover, cover screws and washers in every configuration by their show flags, and shows each configuration's parts again in its views. Configuration B's box comes as two meshes, so its 20 parts are 21 meshes.",
+    "configurations": [
+      { "configuration": "Internal components", "parts": 10, "partsFrom": "Internal components" },
+      { "configuration": "Full Size (A)", "parts": 20 },
+      { "configuration": "Short (B)", "parts": 20, "partsFrom": "Isometric B" }
+    ]
+  },
+  "thumbnails": {
+    "why": "SolidWorks drew a picture of six of the views on page 1, as the buttons that choose them (Button0 to Button5, read with pikepdf): each 400 by 400 pixels drawn 85.2719 points square, at 7.3708 and 12.74 points into its button. Its framing (a scale and a shift of its own) is not in the PDF, so it is found on the view the PDF opens with and must then hold for the rest.",
+    "page": 1,
+    "dpi": 200,
+    "size": 85.2719,
+    "views": [
+      { "view": "General", "x": 59.3708, "y": 30.74 },
+      { "view": "IsometricA", "x": 164.3708, "y": 30.74 },
+      { "view": "Isometric B", "x": 269.3708, "y": 30.74, "folioTeal": false, "why": "SolidWorks shows configuration B's box teal, but the PRC gives that instance of the box no color: the other two configurations' instances carry theirs as an entity reference, and this one has none, so Folio draws it in the view's gray but for the nine faces the part colors itself. SolidWorks drew these pictures from its own model, at a framing of its own." },
+      { "view": "Configuration A", "x": 374.3708, "y": 30.74 },
+      { "view": "Configuration B", "x": 479.3708, "y": 30.74, "folioTeal": false, "why": "As for Isometric B: the PRC gives configuration B's box no color." },
+      { "view": "Internal components", "x": 584.3708, "y": 30.74 }
+    ],
+    "fitOn": "General",
+    "minOverlap": 0.95
+  }
+}

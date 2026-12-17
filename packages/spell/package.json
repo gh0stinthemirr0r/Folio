@@ -1,0 +1,15 @@
+{
+  "name": "@folio/spell",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@folio/core": "*",
+    "dictionary-en": "^4.0.0",
+    "nspell": "^2.1.5"
+  },
+  "devDependencies": {
+    "@types/nspell": "^2.1.6"
+  }
+}

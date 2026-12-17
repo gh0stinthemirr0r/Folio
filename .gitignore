@@ -1,0 +1,37 @@
+# Vendor reference material. Never commit or redistribute it.
+Reference/
+node_modules/
+dist/
+out/
+release/
+*.log
+.DS_Store
+coverage/
+.vite/
+.folio-cache/
+test-output/
+apps/desktop/public/vendor/
+apps/desktop/public/test/
+
+# Local settings, credentials, documents and development state
+.claude/
+.codex/
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+*.pfx
+*.pem
+*.sqlite*
+*.db
+*.db-shm
+*.db-wal
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+/data/
+folio-data/
+/config.json
+/packages/server/data/
+/demo/

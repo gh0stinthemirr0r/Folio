@@ -1,0 +1,179 @@
+%!PS-Adobe-3.0
+%%Title: Text of every kind
+%%Pages: 3
+%%BoundingBox: 0 0 612 792
+%%DocumentFonts: Helvetica Helvetica-Bold Helvetica-Oblique Times-Roman Times-Bold Times-Italic Courier Symbol ZapfDingbats
+%%EndComments
+%%Page: 1 1
+% Fonts every device has. Ghostscript has its own of these, of the same widths.
+/Helvetica 16 selectfont 40 740 moveto (Helvetica) show
+/Helvetica-Bold 16 selectfont 200 740 moveto (Helvetica Bold) show
+/Helvetica-Oblique 16 selectfont 400 740 moveto (Helvetica Oblique) show
+/Times-Roman 16 selectfont 40 715 moveto (Times Roman) show
+/Times-Bold 16 selectfont 200 715 moveto (Times Bold) show
+/Times-Italic 16 selectfont 400 715 moveto (Times Italic) show
+/Courier 16 selectfont 40 690 moveto (Courier) show
+/Courier-Bold 16 selectfont 200 690 moveto (Courier Bold) show
+/Courier-Oblique 16 selectfont 400 690 moveto (Courier Oblique) show
+/Symbol 16 selectfont 40 665 moveto (abgdepqrs) show
+/ZapfDingbats 16 selectfont 200 665 moveto (abcdefg) show
+/Helvetica 16 selectfont
+
+% Each way of showing.
+40 630 moveto (show) show
+1 0 0 setrgbcolor 40 610 moveto 2 0 (ashow) ashow
+0 0.6 0 setrgbcolor 40 590 moveto 10 0 32 (width show ok) widthshow
+0 0 1 setrgbcolor 40 570 moveto 5 0 32 1 0 (a width show) awidthshow
+0 setgray 200 630 moveto (xshow) [12 14 16 18 20] xshow
+200 610 moveto (yshow) [2 -2 2 -2 2] yshow
+200 590 moveto (xyshow) [12 2 12 -2 12 2 12 -2 12 2 12 -2] xyshow
+200 570 moveto { pop pop 2 0 rmoveto } (kshow) kshow
+400 630 moveto (cshow) { pop pop pop 0 1 0 setrgbcolor } exch cshow 0 setgray
+400 610 moveto /Helvetica findfont 16 scalefont setfont /A glyphshow /B glyphshow /germandbls glyphshow
+400 590 moveto (ABC) stringwidth rmoveto (after) show
+400 570 moveto (x) show currentpoint exch pop 420 exch moveto (y) show
+
+% Matrices of the font and of the page.
+gsave 40 510 translate 20 rotate /Helvetica 14 selectfont 0 0 moveto (Rotated page) show grestore
+gsave 180 510 translate 1.5 1 scale /Helvetica 14 selectfont 0 0 moveto (Stretched page) show grestore
+gsave 360 510 translate /Helvetica findfont [14 0 7 14 0 0] makefont setfont 0 0 moveto (Slanted font) show grestore
+gsave 500 510 translate /Helvetica findfont [0 14 -14 0 0 0] makefont setfont 0 0 moveto (Up) show grestore
+gsave 40 470 translate /Helvetica findfont [14 0 0 -14 0 0] makefont setfont 0 0 moveto (Mirrored) show grestore
+gsave 180 470 translate -1 1 scale -100 0 translate /Helvetica 14 selectfont 0 0 moveto (Flipped) show grestore
+gsave 300 470 translate 0.5 0.5 scale /Helvetica findfont 40 scalefont setfont 0 0 moveto (Scaled) show grestore
+gsave 460 470 translate /Times-Roman findfont 30 scalefont [1 0 0 0.5 0 0] makefont setfont 0 0 moveto (Flat) show grestore
+
+% Encodings of one's own, for a font copied and given a new name.
+/Reencoded /Helvetica findfont dup length dict begin { 1 index /FID ne { def } { pop pop } ifelse } forall
+  /Encoding 256 array StandardEncoding exch copy def
+  Encoding 65 /Z put Encoding 66 /eacute put Encoding 67 /Euro put Encoding 68 /.notdef put
+  currentdict end definefont pop
+/Reencoded 14 selectfont 40 430 moveto (ABCD after) show
+/L1 /Times-Roman findfont dup length dict begin { 1 index /FID ne { def } { pop pop } ifelse } forall /Encoding ISOLatin1Encoding def currentdict end definefont pop
+/L1 14 selectfont 200 430 moveto (caf\351 \374ber na\357ve \361) show
+/Helvetica findfont dup length dict copy dup /FontMatrix [0.002 0 0 0.001 0 0] put /Wider exch definefont pop
+/Wider 10 selectfont 380 430 moveto (Wider) show
+
+% Text as a path: filled, stroked, clipped to.
+/Helvetica-Bold 40 selectfont
+gsave 40 370 moveto (Fill) false charpath 0.8 0.3 0.3 setrgbcolor fill grestore
+gsave 140 370 moveto (Line) false charpath 0.5 setlinewidth stroke grestore
+gsave 260 370 moveto (Clip) false charpath clip newpath 0 0.7 0.7 setrgbcolor 250 380 150 12 rectfill 0.7 0.7 0 setrgbcolor 250 365 150 12 rectfill grestore
+gsave 360 370 moveto (Bold) true charpath 1 setlinewidth stroke grestore
+gsave 470 370 moveto (Be) false charpath pathbbox /y1 exch def /x1 exch def /y0 exch def /x0 exch def newpath x0 y0 moveto x1 y0 lineto x1 y1 lineto x0 y1 lineto closepath 0.5 setlinewidth stroke grestore
+
+% A font whose outlines are stroked.
+/Outline /Helvetica-Bold findfont dup length dict begin { 1 index /FID ne { def } { pop pop } ifelse } forall /PaintType 2 def /StrokeWidth 30 def currentdict end definefont pop
+/Outline 30 selectfont 40 330 moveto (Outline) show
+% Colors through a pattern, and a color with its own space.
+gsave << /PatternType 1 /PaintType 1 /TilingType 1 /BBox [0 0 6 6] /XStep 6 /YStep 6 /PaintProc { pop 1 0 0 setrgbcolor 0 0 3 3 rectfill 0 0 1 setrgbcolor 3 3 3 3 rectfill } >> matrix makepattern setpattern /Helvetica-Bold 30 selectfont 200 330 moveto (Pattern) show grestore
+gsave [/Separation /Ink /DeviceCMYK { dup 0 exch 0 }] setcolorspace 0.8 setcolor /Helvetica-Bold 30 selectfont 400 330 moveto (Ink) show grestore
+
+% Text that goes off in odd directions, and text with no marks.
+/Helvetica 14 selectfont 40 290 moveto ( ) show (   ) show (a) show
+40 270 moveto () show (b) show
+gsave 0.5 setgray 100 290 moveto (Gray text) show grestore
+1 setgray 200 290 moveto (White on nothing) show 0 setgray
+showpage
+
+%%Page: 2 2
+% Fonts made by a program.
+/Sq 12 dict begin
+  /FontType 3 def /FontMatrix [0.01 0 0 0.01 0 0] def /FontBBox [0 0 100 100] def
+  /Encoding 256 array def 0 1 255 { Encoding exch /.notdef put } for
+  Encoding 97 /square put Encoding 98 /disc put Encoding 99 /pic put Encoding 100 /wide put
+  /CharProcs 5 dict def CharProcs begin
+    /.notdef { } def
+    /square { 0 0 80 80 rectfill } def
+    /disc { newpath 40 40 40 0 360 arc fill } def
+    /pic { gsave 80 80 scale 8 8 true [8 0 0 -8 0 8] { <F0F0F0F00F0F0F0F> } imagemask grestore } def
+    /wide { 0 0 moveto 150 0 lineto 150 80 lineto closepath fill } def
+  end
+  /Widths 5 dict def Widths begin /.notdef 100 def /square 100 def /disc 90 def /pic 100 def /wide 170 def end
+  /BuildChar { 2 copy exch begin Encoding exch get dup Widths exch get 0 0 0 100 100 setcachedevice CharProcs exch get exec pop pop end } def
+  currentdict end definefont pop
+/Sq 20 selectfont 40 740 moveto (abcd) show
+1 0 0 setrgbcolor /Sq 30 selectfont 160 740 moveto (abcd) show
+0 0 1 setrgbcolor gsave 320 740 translate 20 rotate 0 0 moveto /Sq 20 selectfont (abcd) show grestore 0 setgray
+/Sq findfont [20 0 10 20 0 0] makefont setfont 440 740 moveto (abc) show
+% By name, with BuildGlyph, and with color of its own.
+/Colored 12 dict begin
+  /FontType 3 def /FontMatrix [0.01 0 0 0.01 0 0] def /FontBBox [0 0 100 100] def
+  /Encoding 256 array def 0 1 255 { Encoding exch /.notdef put } for
+  Encoding 97 /red put Encoding 98 /blue put Encoding 99 /text put
+  /BuildChar { 1 index /Encoding get exch get 1 index /BuildGlyph get exec } def
+  /BuildGlyph { exch pop dup /red eq { pop 100 0 setcharwidth 1 0 0 setrgbcolor 0 0 80 80 rectfill } {
+    /blue eq { 100 0 setcharwidth 0 0 1 setrgbcolor newpath 40 40 40 0 360 arc fill } {
+    100 0 setcharwidth 0 0.6 0 setrgbcolor /Helvetica 100 selectfont 0 0 moveto (T) show } ifelse } ifelse } def
+  currentdict end definefont pop
+/Colored 24 selectfont 40 700 moveto (abcab) show
+0.5 setgray /Colored 12 selectfont 200 700 moveto (abc) show 0 setgray
+% A width that goes up, a box that is wrong, and a glyph with no width set.
+/Odd 12 dict begin
+  /FontType 3 def /FontMatrix [0.01 0 0 0.01 0 0] def /FontBBox [0 0 0 0] def
+  /Encoding 256 array def 0 1 255 { Encoding exch /.notdef put } for
+  Encoding 97 /a put Encoding 98 /b put
+  /BuildChar { exch begin 97 eq { 100 50 -50 -50 150 150 setcachedevice 0 0 50 50 rectfill } { 40 0 setcharwidth 0 0 30 30 rectfill } ifelse end } def
+  currentdict end definefont pop
+/Odd 20 selectfont 320 700 moveto (aab) show
+% Type 3 text on a path, and as a clip.
+gsave 40 640 moveto /Sq 40 selectfont (ab) false charpath 1 setlinewidth stroke grestore
+gsave 160 640 moveto /Sq 40 selectfont (ab) false charpath clip newpath 0.8 0.8 0.2 setrgbcolor 150 650 100 15 rectfill grestore
+% A Type 3 font showing another font inside its glyphs, and itself in a form.
+/Nest 12 dict begin
+  /FontType 3 def /FontMatrix [0.1 0 0 0.1 0 0] def /FontBBox [0 0 10 10] def
+  /Encoding 256 array def 0 1 255 { Encoding exch /.notdef put } for Encoding 97 /a put
+  /BuildChar { pop pop 10 0 0 0 10 10 setcachedevice /Sq 5 selectfont 0 0 moveto (a) show 5 5 moveto (b) show } def
+  currentdict end definefont pop
+/Nest 30 selectfont 280 640 moveto (aa) show
+/F << /FormType 1 /BBox [0 0 100 40] /Matrix [1 0 0 1 0 0] /PaintProc { pop /Sq 20 selectfont 0 5 moveto (abc) show /Helvetica 12 selectfont 60 5 moveto (Form) show } >> def
+gsave 400 640 translate F execform grestore
+gsave 500 640 translate 0.5 0.5 scale F execform grestore
+% Composite fonts of the older kind: a byte says which font, and the next says which character.
+/Base0 /Helvetica findfont def /Base1 /Times-Italic findfont def /Base2 /Sq findfont [1 0 0 1 0 0] makefont def
+/Comp2 << /FontType 0 /FMapType 2 /FontMatrix [1 0 0 1 0 0] /Encoding [0 1 2] /FDepVector [Base0 Base1 Base2] /FontName /Comp2 >> definefont pop
+/Comp2 14 selectfont 40 590 moveto <00 41 00 42 01 41 01 42 02 61 02 62> show
+/Comp4 << /FontType 0 /FMapType 4 /FontMatrix [1 0 0 1 0 0] /Encoding [0 1] /FDepVector [Base0 Base1] /FontName /Comp4 >> definefont pop
+/Comp4 14 selectfont 180 590 moveto <41 42 C1 C2 43> show
+/Comp8 << /FontType 0 /FMapType 8 /FontMatrix [1 0 0 1 0 0] /Encoding [0 1 2] /FDepVector [Base0 Base1 Base0] /FontName /Comp8 >> definefont pop
+/Comp8 14 selectfont 300 590 moveto <01 02 11 12> stringwidth pop 0 rmoveto <01 02 11 12> show
+/Sized /Comp2 findfont [20 0 5 20 0 0] makefont def Sized setfont 400 590 moveto <00 41 01 42> show
+% Showing in a loop, with widths that a program works out from the font.
+/Times-Roman 12 selectfont
+/centered { dup stringwidth pop 2 div neg 0 rmoveto show } def
+/right { dup stringwidth pop neg 0 rmoveto show } def
+300 540 moveto (Centered at 300) centered
+300 525 moveto (Right at 300) right
+300 510 moveto (Left at 300) show
+0.5 setlinewidth 300 500 moveto 300 555 lineto stroke
+/Courier 10 selectfont 40 480 moveto 0 1 25 { 65 add ( ) dup 0 4 -1 roll put show } for
+/Helvetica-Oblique 10 selectfont 40 465 moveto 0 1 25 { 97 add ( ) dup 0 4 -1 roll put show } for
+/Times-Roman 10 selectfont 40 450 moveto (Fi fl ffi \256\257 \(parens\) \\ back) show
+/Times-Roman 10 selectfont 40 435 moveto (\256 \257 \241 \242 \243 \244 \245 \247 \250 \251 \252 \253 \254 \255 \261 \262 \263 \264 \266 \267 \270 \271 \272 \273 \274 \275 \277 \301 \302 \303 \304 \305 \306 \307 \310 \312 \313 \315 \316 \317 \320 \341 \343 \350 \351 \352 \353 \361 \365 \370 \371 \372 \373) show
+showpage
+
+%%Page: 3 3
+% Text inside save and restore, and in fonts defined there.
+save
+/Temp /Helvetica findfont dup length dict copy dup /Encoding 256 array StandardEncoding exch copy dup 65 /B put put definefont pop
+/Temp 14 selectfont 40 740 moveto (A means B) show
+restore
+save
+/Temp /Helvetica findfont dup length dict copy dup /Encoding 256 array StandardEncoding exch copy dup 65 /C put put definefont pop
+/Temp 14 selectfont 200 740 moveto (A means C) show
+restore
+gsave /Helvetica 14 selectfont grestore
+/Helvetica 14 selectfont 360 740 moveto (Back again) show
+% What is known about a font.
+/Helvetica 10 selectfont
+40 700 moveto /Helvetica findfont /FontBBox get length 8 string cvs show
+80 700 moveto currentfont /FontMatrix get 0 get 10 string cvs show
+150 700 moveto (W) stringwidth pop cvi 10 string cvs show
+220 700 moveto /Helvetica findfont /Encoding get 65 get 10 string cvs show
+280 700 moveto /Helvetica findfont /FontInfo known 8 string cvs show
+340 700 moveto /Helvetica findfont /PaintType get 8 string cvs show
+400 700 moveto FontDirectory /Reencoded known 8 string cvs show
+% Asking for a font that nobody has: a real device substitutes something.
+/Courier 12 selectfont 40 660 moveto (Plain) show
+showpage
+%%EOF

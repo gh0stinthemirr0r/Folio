@@ -1,0 +1,4 @@
+[Thumbnailer Entry]
+TryExec=folio
+Exec=folio export thumbnail %i --size %s -o %o
+MimeType=application/pdf;

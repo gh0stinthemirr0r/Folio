@@ -1,0 +1,85 @@
+%!PS-Adobe-3.0
+%%Title: Color spaces
+%%Pages: 1
+%%BoundingBox: 0 0 612 792
+%%EndComments
+%%Page: 1 1
+/sq { 0 0 40 40 rectfill 50 0 translate } def
+gsave 40 720 translate
+0 setgray sq 0.5 setgray sq 1 0 0 setrgbcolor sq 0 1 0 setrgbcolor sq 0 0 1 setrgbcolor sq
+1 0 0 0 setcmykcolor sq 0 1 0 0 setcmykcolor sq 0 0 1 0 setcmykcolor sq 0 0 0 1 setcmykcolor sq
+grestore
+gsave 40 660 translate
+0 1 1 sethsbcolor sq 0.33 1 1 sethsbcolor sq 0.66 0.5 1 sethsbcolor sq 0.1 0.8 0.5 sethsbcolor sq 0.9 1 0.8 sethsbcolor sq
+/DeviceRGB setcolorspace 0.2 0.4 0.6 setcolor sq
+/DeviceCMYK setcolorspace 0.2 0.4 0.6 0.1 setcolor sq
+/DeviceGray setcolorspace 0.3 setcolor sq
+[/DeviceRGB] setcolorspace 0.6 0.4 0.2 setcolor sq
+grestore
+
+% Separations, with a tint program of simple arithmetic and one that cannot be a PDF calculator function.
+gsave 40 600 translate
+[/Separation /SpotOne /DeviceCMYK { dup 0.8 mul exch dup 0.2 mul exch 0.1 mul 0 }] setcolorspace
+1 setcolor sq 0.5 setcolor sq
+[/Separation /SpotTwo /DeviceRGB { dup 1 exch sub exch dup 1 exch sub exch pop 0.5 }] setcolorspace
+1 setcolor sq 0.25 setcolor sq
+/tints [0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1] def
+[/Separation /SpotThree /DeviceGray { 10 mul round cvi tints exch get 1 exch sub }] setcolorspace
+1 setcolor sq 0.3 setcolor sq
+[/Separation /All /DeviceGray { 1 exch sub }] setcolorspace 0.75 setcolor sq
+[/Separation /None /DeviceGray { 1 exch sub }] setcolorspace 0.75 setcolor sq
+grestore
+
+% DeviceN.
+gsave 40 540 translate
+[/DeviceN [/Cyan /Orange] /DeviceRGB { dup 3 1 roll 1 exch sub exch 1 exch sub exch 3 -1 roll 1 exch sub }] setcolorspace
+1 0 setcolor sq 0 1 setcolor sq 0.5 0.5 setcolor sq
+[/DeviceN [/A /B /C] /DeviceCMYK { 0 }] setcolorspace 1 0.5 0 setcolor sq 0 0 1 setcolor sq
+grestore
+
+% Indexed: a table in a string, and one worked out by a procedure.
+gsave 40 480 translate
+[/Indexed /DeviceRGB 3 <FF0000 00FF00 0000FF FFFF00>] setcolorspace 0 setcolor sq 1 setcolor sq 2 setcolor sq 3 setcolor sq
+[/Indexed /DeviceGray 4 { 0.25 mul }] setcolorspace 0 setcolor sq 2 setcolor sq 4 setcolor sq
+[/Indexed [/Separation /Spot /DeviceRGB { dup 0 exch }] 1 <00 FF>] setcolorspace 1 setcolor sq
+grestore
+
+% Device-independent color.
+/srgbLike <<
+  /WhitePoint [0.9505 1 1.089]
+  /MatrixLMN [0.4124 0.2126 0.0193 0.3576 0.7152 0.1192 0.1805 0.0722 0.9505]
+  /DecodeLMN [ { 2.2 exp } dup dup ]
+>> def
+gsave 40 420 translate
+[/CIEBasedABC srgbLike] setcolorspace 1 0 0 setcolor sq 0 1 0 setcolor sq 0 0 1 setcolor sq 0.5 0.5 0.5 setcolor sq
+[/CIEBasedA << /WhitePoint [0.9505 1 1.089] /MatrixA [0.9505 1 1.089] /DecodeA { 2.2 exp } >>] setcolorspace 0.5 setcolor sq 1 setcolor sq 0 setcolor sq
+grestore
+
+% Marks in the same color, drawn in each way there is to draw.
+gsave 40 360 translate
+[/Separation /Drawn /DeviceCMYK { dup 0 exch 0 }] setcolorspace 0.8 setcolor
+0 0 40 40 rectfill
+4 setlinewidth newpath 50 0 moveto 90 40 lineto stroke
+/Helvetica-Bold 30 selectfont 100 5 moveto (Ab) show
+grestore
+gsave 240 360 translate 40 40 scale
+[/Separation /Drawn /DeviceCMYK { dup 0 exch 0 }] setcolorspace 0.8 setcolor
+8 8 true [8 0 0 -8 0 8] {<F0F0F0F00F0F0F0F>} imagemask
+grestore
+
+% Overprint and its mode are kept, though nothing here depends on them.
+gsave 300 360 translate true setoverprint 0 1 0 0 setcmykcolor 0 0 40 40 rectfill false setoverprint 50 0 40 40 rectfill grestore
+
+% Settings a device may use.
+gsave 40 300 translate
+{ 1 exch sub } settransfer 0 setgray 0 0 40 40 rectfill
+grestore
+gsave 100 300 translate
+{ pop 0.5 } settransfer 0.2 setgray 0 0 40 40 rectfill
+grestore
+gsave 160 300 translate 60 45 { dup mul exch dup mul add 1 exch sub } setscreen 0.5 setgray 0 0 40 40 rectfill grestore
+gsave 220 300 translate << /HalftoneType 1 /Frequency 60 /Angle 45 /SpotFunction { pop } >> sethalftone 0.5 setgray 0 0 40 40 rectfill grestore
+gsave 280 300 translate { } setblackgeneration { } setundercolorremoval 0.3 0.3 0.3 setrgbcolor 0 0 40 40 rectfill grestore
+gsave 340 300 translate 0 0 0 0 setcmykcolor 0 0 40 40 rectfill 0 setlinewidth 0 setgray 0 0 40 40 rectstroke grestore
+showpage
+%%EOF

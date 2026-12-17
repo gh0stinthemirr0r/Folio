@@ -1,0 +1,48 @@
+%!PS-Adobe-3.0
+%%Title: Pages and how they end
+%%BoundingBox: 0 0 612 792
+%%EndComments
+/label { /Helvetica 14 selectfont 20 20 moveto show } def
+% An ordinary page, then one of another size, then a turned one.
+(Letter) label 100 100 200 200 rectfill showpage
+<< /PageSize [300 400] >> setpagedevice (Small) label 0.5 setgray 50 50 100 100 rectfill showpage
+<< /PageSize [500 200] >> setpagedevice (Wide) label 1 0 0 setrgbcolor 50 50 100 100 rectfill showpage
+<< /PageSize [612 792] >> setpagedevice
+% copypage leaves the page as it is, and later marks add to it.
+(Copied once) label copypage
+0 1 0 setrgbcolor 100 100 200 200 rectfill showpage
+% State goes back to its start at each showpage, and comes back from a save.
+3 setlinewidth 100 100 translate 0 1 1 setrgbcolor showpage
+0 0 200 200 rectfill (Color and place are reset) label showpage
+save (In a save) label showpage restore
+gsave (In a gsave) label showpage grestore (After a grestore) label 100 100 50 50 rectfill showpage
+% erasepage, and marks after it.
+100 100 200 200 rectfill erasepage 300 300 100 100 rectfill (Erased under this) label showpage
+% initgraphics and initclip.
+0 0 50 50 rectclip 1 0 0 setrgbcolor initclip 200 200 50 50 rectfill initgraphics 300 200 50 50 rectfill showpage
+% Procedures run at the ends of pages: what number it is, and why.
+/pagenumber 0 def
+<< /BeginPage { /n exch def /Helvetica 12 selectfont 500 750 moveto (Begin ) show n 3 string cvs show } /EndPage { exch pop /why exch def /Helvetica 12 selectfont 500 40 moveto (End) show why 2 ne } >> setpagedevice
+(Page with both) label showpage
+(Page, and copied) label copypage showpage
+<< /EndPage { pop pop false } >> setpagedevice (Not delivered, by its EndPage) label showpage
+<< /EndPage { exch pop 2 ne } /BeginPage { pop } >> setpagedevice
+% A change made before anything was drawn, and one with marks on the page.
+(Same size) label << /PageSize [612 792] >> setpagedevice 200 200 50 50 rectfill showpage
+% Orientation turns the device.
+<< /PageSize [400 300] /Orientation 1 >> setpagedevice (Orientation 1) label 50 50 200 100 rectfill showpage
+<< /PageSize [400 300] /Orientation 0 >> setpagedevice
+% Install runs on the way to a page, with the default matrix as it leaves it.
+<< /PageSize [400 300] /Install { 2 2 scale } >> setpagedevice (Install doubled me) label showpage
+<< /PageSize [612 792] /Install { } >> setpagedevice
+% Sizes by name, as older programs ask.
+a4 (a4) label showpage
+letter (letter) label showpage
+statusdict begin legal end (legal) label showpage
+<< /PageSize [612 792] >> setpagedevice
+% What the page is, as a program asks.
+/Helvetica 10 selectfont 20 700 moveto currentpagedevice /PageSize get 0 get 8 string cvs show
+20 680 moveto clippath pathbbox 8 string cvs show ( ) show 8 string cvs show ( ) show 8 string cvs show ( ) show 8 string cvs show newpath
+20 660 moveto matrix defaultmatrix 0 get 10 string cvs pop
+showpage
+%%EOF
